@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에듀케레 영수학원 | 수능특강 EBS-20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744;
+  --navy-soft:#243456;
+  --gold:#c8a84b;
+  --gold-soft:#e3cd86;
+  --paper:#f7f5ef;
+  --ink:#222831;
+  --line:#dcd7c8;
+  --green-bg:#eef4e8;
+  --green-tx:#3f6130;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;}
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--navy);color:#fff;overflow-y:auto;z-index:100;padding:26px 0;box-shadow:2px 0 16px rgba(0,0,0,.18);}
+.sidebar .brand{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;letter-spacing:.5px;color:var(--gold);text-align:center;padding:0 18px;}
+.sidebar .brand small{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:15px;color:#fff;letter-spacing:2px;margin-top:4px;}
+.sidebar .series{text-align:center;margin:10px 18px 22px;padding:8px 0;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);font-weight:700;font-size:14px;color:var(--gold-soft);letter-spacing:1px;}
+.sidebar nav a{display:block;padding:13px 26px;color:#e8ebf2;cursor:pointer;font-size:14.5px;border-left:4px solid transparent;transition:.18s;}
+.sidebar nav a:hover{background:var(--navy-soft);color:#fff;}
+.sidebar nav a.on{background:var(--navy-soft);border-left:4px solid var(--gold);color:var(--gold-soft);font-weight:700;}
+.sidebar nav a .pid{color:var(--gold);font-weight:700;margin-right:7px;}
+.sidebar .foot{margin-top:20px;padding:16px 26px 0;font-size:11.5px;color:#8a93ab;border-top:1px solid rgba(255,255,255,.12);line-height:1.6;}
+.main{margin-left:280px;padding:34px 40px 80px;max-width:1000px;}
+.hamb{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--navy);color:var(--gold);border:none;border-radius:8px;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.passage{display:none;}
+.passage.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.cover{display:none;text-align:center;padding:60px 24px;}
+.cover.active{display:block;}
+.cover .crest{font-family:'Playfair Display',serif;font-weight:900;font-size:15px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;}
+.cover .academy{font-family:'Playfair Display',serif;font-weight:900;font-size:46px;color:var(--navy);margin:6px 0 2px;letter-spacing:1px;}
+.cover .academy-ko{font-size:30px;font-weight:900;color:var(--navy);margin-bottom:30px;}
+.cover .divider{width:90px;height:3px;background:var(--gold);margin:0 auto 30px;}
+.cover .title{font-size:40px;font-weight:900;color:var(--navy);margin-bottom:8px;}
+.cover .subtitle{font-size:18px;color:#5a6376;margin-bottom:40px;font-weight:500;}
+.cover .ptable{max-width:560px;margin:0 auto;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(26,39,68,.08);}
+.cover .ptable .row{display:flex;align-items:center;padding:15px 22px;cursor:pointer;border-bottom:1px solid var(--line);transition:.15s;}
+.cover .ptable .row:last-child{border-bottom:none;}
+.cover .ptable .row:hover{background:var(--paper);}
+.cover .ptable .num{font-family:'EB Garamond',serif;font-weight:700;font-size:20px;color:var(--gold);width:64px;flex-shrink:0;}
+.cover .ptable .nm{font-weight:700;color:var(--navy);font-size:16px;}
+.cover .ptable .desc{font-size:13px;color:#7a8190;margin-top:2px;}
+.cover .info{margin-top:34px;font-size:13px;color:#7a8190;line-height:1.8;}
+.p-head{margin-bottom:18px;}
+.p-head .pid{font-family:'EB Garamond',serif;font-weight:700;font-size:16px;color:var(--gold);letter-spacing:1px;}
+.p-head h2{font-size:27px;color:var(--navy);font-weight:900;margin-top:2px;}
+.p-head .ko{font-size:15px;color:#6b7384;font-weight:500;margin-top:3px;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px;border-bottom:2px solid var(--line);}
+.tabs button{background:transparent;border:none;cursor:pointer;padding:10px 15px;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;color:#8a90a0;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.15s;}
+.tabs button:hover{color:var(--navy);}
+.tabs button.on{color:var(--navy);border-bottom:3px solid var(--gold);}
+.tab-content{display:none;}
+.tab-content.on{display:block;animation:fade .2s ease;}
+.sec-title{font-size:19px;font-weight:900;color:var(--navy);margin:6px 0 16px;padding-left:13px;border-left:5px solid var(--gold);}
+.eng-box{background:#fff;border:1px solid #cccccc;border-left:5px solid #2E75B6;border-radius:6px;padding:14px 18px;margin:4px 0 12px;font-family:'EB Garamond',serif;font-size:18px;line-height:1.6;color:#1d2533;}
+.snum{display:inline-flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;color:var(--gold);font-weight:700;font-size:15px;margin-right:6px;}
+.fix{background:#FFF2CC;color:#7F6000;font-weight:700;border-radius:3px;padding:0 3px;}
+.full-box{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:24px 26px;font-family:'EB Garamond',serif;font-size:18px;line-height:1.95;color:#1d2533;}
+.full-box .snum{font-size:14px;}
+.full-box .para{display:inline-block;background:var(--navy);color:var(--gold-soft);font-size:11px;font-weight:700;border-radius:5px;padding:1px 8px;margin:0 7px 0 2px;vertical-align:middle;letter-spacing:.5px;}
+.fix-note{background:#FFF2CC;color:#7F6000;border-radius:8px;padding:9px 14px;font-size:13.5px;font-family:'Noto Sans KR',sans-serif;margin-bottom:14px;font-weight:500;}
+.literal{font-family:'EB Garamond',serif;font-size:15.5px;color:#3a4252;margin:2px 0 4px;line-height:1.7;}
+.literal .sl{color:var(--gold);font-weight:700;padding:0 2px;}
+.trans{font-size:14.5px;color:#2f3645;margin:0 0 8px;padding-left:2px;}
+.gram{margin:2px 0 6px;padding:11px 15px;background:#fbfaf5;border:1px solid var(--line);border-radius:7px;}
+.gram .g1{font-weight:700;color:var(--navy);font-size:14px;}
+.gram .g2{color:#3f6130;font-size:13.5px;margin-top:2px;}
+.gram .g2 b{background:var(--green-bg);color:var(--green-tx);padding:0 4px;border-radius:3px;}
+.gram .g3{color:#7F6000;font-size:13px;margin-top:2px;}
+.sent-block{margin-bottom:22px;padding-bottom:6px;}
+.sent-block + .sent-block{border-top:1px dashed var(--line);padding-top:16px;}
+.word-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;}
+.word-row .w{font-family:'EB Garamond',serif;font-weight:700;font-size:17px;color:var(--navy);min-width:140px;}
+.word-row .pos{font-size:12px;color:#fff;background:var(--gold);border-radius:10px;padding:1px 9px;font-weight:700;}
+.word-row .mean{font-size:14.5px;color:#2f3645;font-weight:500;}
+.word-row .deriv{font-size:13px;color:#7a8190;width:100%;}
+.word-row .deriv b{background:var(--green-bg);color:var(--green-tx);padding:0 4px;border-radius:3px;}
+.interp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;font-size:15.5px;line-height:1.95;color:#2b323f;}
+.tm-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:14px;}
+.tm-card .lab{display:inline-block;background:var(--navy);color:var(--gold-soft);font-size:12px;font-weight:700;border-radius:6px;padding:3px 11px;margin-bottom:7px;letter-spacing:1px;}
+.tm-card p{font-size:15px;color:#2b323f;}
+.flow{display:flex;flex-direction:column;}
+.flow .step{position:relative;padding:8px 0 8px 30px;font-size:14.5px;color:#2b323f;}
+.flow .step::before{content:"";position:absolute;left:6px;top:14px;width:9px;height:9px;background:var(--gold);border-radius:50%;}
+.flow .step::after{content:"";position:absolute;left:10px;top:23px;bottom:-8px;width:2px;background:var(--line);}
+.flow .step:last-child::after{display:none;}
+.flow .step b{color:var(--navy);}
+.bg-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin-bottom:11px;font-size:14.5px;color:#2b323f;line-height:1.85;}
+.bg-card b{color:var(--navy);}
+.quiz-q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(26,39,68,.05);}
+.quiz-q .qtype{display:inline-block;background:var(--gold);color:#fff;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:8px;letter-spacing:.5px;}
+.quiz-q .qtext{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;}
+.quiz-q .passage-quote{font-family:'EB Garamond',serif;font-size:15.5px;background:#faf9f4;border:1px solid var(--line);border-radius:7px;padding:10px 14px;margin:8px 0 12px;line-height:1.8;color:#28303d;}
+.quiz-q .passage-quote u{text-decoration:none;border-bottom:2px solid var(--gold);font-weight:600;}
+.opt{border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;margin:6px 0;cursor:pointer;font-size:14.5px;color:#2b323f;transition:.13s;background:#fff;}
+.opt:hover{border-color:var(--gold);background:#fffdf6;}
+.opt .ci{font-family:'EB Garamond',serif;font-weight:700;color:var(--gold);margin-right:7px;}
+.opt.correct{background:#e7f6ec;border-color:#48a868;color:#1f6b3a;font-weight:600;}
+.opt.correct::after{content:" \2714";color:#2e9e57;font-weight:900;}
+.opt.wrong{background:#fdeaea;border-color:#d9534f;color:#a8322e;font-weight:600;}
+.opt.wrong::after{content:" \2716";color:#d9534f;font-weight:900;}
+.explain{display:none;margin-top:10px;background:#FFF2CC;color:#7F6000;border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.7;}
+.reset-btn{margin-top:9px;background:transparent;border:1px solid var(--gold);color:#8a7424;border-radius:7px;padding:5px 13px;font-size:12.5px;cursor:pointer;font-weight:700;}
+.reset-btn:hover{background:var(--gold);color:#fff;}
+.essay-q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.essay-q .etag{display:inline-block;background:var(--navy);color:var(--gold-soft);font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:8px;}
+.essay-q .qtext{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px;}
+.essay-q .cond{font-size:13px;color:#a8322e;margin-bottom:10px;}
+.essay-q .summ{font-family:'EB Garamond',serif;font-size:15.5px;background:#faf9f4;border:1px solid var(--line);border-radius:7px;padding:11px 14px;margin-bottom:10px;line-height:1.85;color:#28303d;}
+.essay-q textarea{width:100%;min-height:78px;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#2b323f;resize:vertical;line-height:1.7;}
+.essay-q textarea:focus{outline:none;border-color:var(--gold);}
+.ans-btn{margin-top:10px;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;}
+.ans-btn:hover{background:var(--navy-soft);}
+.model-ans{display:none;margin-top:11px;background:var(--green-bg);border:1px solid #bcd5ab;border-radius:8px;padding:12px 15px;font-size:14px;color:var(--green-tx);line-height:1.8;}
+.model-ans .ml{font-weight:700;color:#2f5023;display:block;margin-bottom:3px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90;}
+@media(max-width:860px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;}
+  .sidebar.open{transform:none;}
+  .main{margin-left:0;padding:64px 16px 70px;}
+  .hamb{display:block;}
+  .overlay.show{display:block;}
+  .cover .academy{font-size:34px;}
+  .cover .title{font-size:30px;}
+}
+</style>
+</head>
+<body>
+<button class="hamb" onclick="toggleSidebar()">&#9776;</button>
+<div class="overlay" id="ovl" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sb">
+  <div class="brand">EDUCERE<small>에듀케레 영수학원</small></div>
+  <div class="series">수능특강 EBS-20 분석</div>
+  <nav>
+    <a id="nav-cover" class="on" onclick="showPassage('cover')">표지 (Cover)</a>
+    <a id="nav-p1" onclick="showPassage('p1')"><span class="pid">20-G</span>가족 독서 모임</a>
+    <a id="nav-p2" onclick="showPassage('p2')"><span class="pid">20-1</span>동물 보호소의 하루</a>
+    <a id="nav-p3" onclick="showPassage('p3')"><span class="pid">20-2</span>냄새의 값</a>
+    <a id="nav-p4" onclick="showPassage('p4')"><span class="pid">20-3</span>읽기 지도 이야기</a>
+  </nav>
+  <div class="foot">에듀케레 영수학원 (바른학습관)<br>경남 양산시 물금읍<br>Tel 055.363.8010</div>
+</aside>
+
+<main class="main">
+
+<section id="cover" class="cover active">
+  <div class="crest">Educere English Analysis</div>
+  <div class="academy">EDUCERE</div>
+  <div class="academy-ko">에듀케레 영수학원</div>
+  <div class="divider"></div>
+  <div class="title">수능특강 EBS-20</div>
+  <div class="subtitle">글의 순서 4지문 · 인터랙티브 분석 학습 자료</div>
+  <div class="ptable">
+    <div class="row" onclick="showPassage('p1')"><div class="num">20-G</div><div><div class="nm">가족 독서 모임으로 다시 가까워지다</div><div class="desc">Mia 가족 이야기 · 순서 (A)→(D)→(C)→(B)</div></div></div>
+    <div class="row" onclick="showPassage('p2')"><div class="num">20-1</div><div><div class="nm">동물 보호소에서의 힘든 하루</div><div class="desc">Elaine과 감정 표출 · 순서 (A)→(D)→(C)→(B)</div></div></div>
+    <div class="row" onclick="showPassage('p3')"><div class="num">20-2</div><div><div class="nm">냄새의 값과 동전 소리</div><div class="desc">William과 노점상 일화 · 순서 (A)→(C)→(D)→(B)</div></div></div>
+    <div class="row" onclick="showPassage('p4')"><div class="num">20-3</div><div><div class="nm">읽기를 가르친 교사 Sandy</div><div class="desc">Emma의 변화 · 순서 (A)→(D)→(B)→(C)</div></div></div>
+  </div>
+  <div class="info">7단계 분석 · 전문(완성 순서) / 문장분석 / 핵심단어 / 전문해석 / 주제와 요지 / 배경지식 / 변형문제(인터랙티브)<br>왼쪽 메뉴 또는 위 목록에서 지문을 선택하세요.</div>
+</section>
+
+<section id="p1" class="passage">
+  <div class="p-head">
+    <div class="pid">20-G</div>
+    <h2>가족 독서 모임</h2>
+    <div class="ko">A Family Reading Club Brings Mia Back</div>
+  </div>
+  <div class="tabs">
+    <button id="p1-tb1" class="on" onclick="showTab('p1',1)">① 전문</button>
+    <button id="p1-tb2" onclick="showTab('p1',2)">② 문장분석</button>
+    <button id="p1-tb3" onclick="showTab('p1',3)">③ 핵심단어 표현</button>
+    <button id="p1-tb4" onclick="showTab('p1',4)">④ 전문해석</button>
+    <button id="p1-tb5" onclick="showTab('p1',5)">⑤ 주제와 요지</button>
+    <button id="p1-tb6" onclick="showTab('p1',6)">⑥ 배경지식</button>
+    <button id="p1-tb7" onclick="showTab('p1',7)">⑦ 변형문제</button>
+  </div>
+
+  <!-- 전문 -->
+  <div id="p1-c1" class="tab-content on">
+    <div class="sec-title">① 전문 (Full Text)</div>
+    <div class="fix-note">글의 순서: <span class="fix">(A) &rarr; (D) &rarr; (C) &rarr; (B)</span> &nbsp;|&nbsp; 걱정·제안(A) &rarr; Mia 설득과 책 선택권(D) &rarr; 도서관에서 책 고름(C) &rarr; 첫 모임에서 재연결(B). 아래는 올바른 순서로 이어 붙인 완성 지문입니다.</div>
+    <div class="full-box">
+      <span class="para">(A)</span><span class="snum">①</span>&ldquo;Mia, let&rsquo;s go walk our dog!&rdquo; Julia called out, but there was no answer. <span class="snum">②</span>She checked her daughter&rsquo;s room and found that Mia was absorbed in her smartphone, wearing her earbuds. <span class="snum">③</span>Julia was concerned about her daughter. <span class="snum">④</span>She turned to her husband, Sam. <span class="snum">⑤</span>&ldquo;Mia seems to live inside her phone, not with us.&rdquo; <span class="snum">⑥</span>Sam nodded, &ldquo;I know. I feel like she is growing distant from us. Why don&rsquo;t we set up a family reading club?&rdquo; <span class="snum">⑦</span>Julia brightened at the suggestion, and Sam promised to talk with Mia about it. <span class="para">(D)</span><span class="snum">⑧</span>When Sam suggested starting a family reading club, Mia immediately shook her head and said, &ldquo;No, Dad. I don&rsquo;t have time to read books. You know how busy I am with exams all semester.&rdquo; <span class="snum">⑨</span>He didn&rsquo;t give up. <span class="snum">⑩</span>&ldquo;But wouldn&rsquo;t it be fun if we all read the same story and shared our thoughts? You could simply read for 20 minutes, maybe during your lunch break.&rdquo; <span class="snum">⑪</span>After some persuasion, Mia reluctantly agreed. <span class="snum">⑫</span>Deep down, she knew she was spending too much time on her phone. <span class="snum">⑬</span>So she asked, &ldquo;Dad, can I choose the first book?&rdquo; <span class="snum">⑭</span>Sam gladly said, &ldquo;Yes.&rdquo; <span class="para">(C)</span><span class="snum">⑮</span>At the library, Mia scanned the shelves for nearly an hour, feeling lost among the endless titles. <span class="snum">⑯</span>Then, a librarian approached and asked, &ldquo;Looking for something in particular?&rdquo; <span class="snum">⑰</span>&ldquo;I need a book for my family&rsquo;s reading club,&rdquo; Mia admitted. <span class="snum">⑱</span>&ldquo;What genre do you enjoy?&rdquo; she asked kindly. <span class="snum">⑲</span>&ldquo;Hmm, I like mysteries,&rdquo; Mia replied. <span class="snum">⑳</span>The librarian handed her a book titled Caf&eacute; Paris and said with a smile, &ldquo;You&rsquo;ll love this one.&rdquo; <span class="snum">㉑</span>Mia thanked her and checked it out. <span class="para">(B)</span><span class="snum">㉒</span>Mia&rsquo;s family held their first book club meeting on Saturday afternoon. <span class="snum">㉓</span>Everyone enjoyed the book Mia had chosen. <span class="snum">㉔</span>Julia was the first to speak: &ldquo;Dr. Duvall nearly invented a drug for eternal life, yet disappeared one day and ended up running Caf&eacute; Paris. That&rsquo;s such a mystery.&rdquo; <span class="snum">㉕</span>Mia responded, her eyes sparkling, &ldquo;Mom, I understand him. He always dreamed of being a barista, and his dream came true.&rdquo; <span class="snum">㉖</span>Sam supported his daughter, and their conversation grew lively. <span class="snum">㉗</span>During the discussion, Mia felt reconnected with her parents and already looked forward to their next book club meeting.
+    </div>
+  </div>
+
+  <!-- 문장분석 -->
+  <div id="p1-c2" class="tab-content">
+    <div class="sec-title">② 문장분석 (전 27문장)</div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">①</span>&ldquo;Mia, let&rsquo;s go walk our dog!&rdquo; Julia called out, but there was no answer.</div>
+      <div class="literal">&ldquo;Mia, let&rsquo;s go walk our dog!&rdquo; <span class="sl">/</span> Julia called out, <span class="sl">/</span> but there was no answer.</div>
+      <div class="trans">&ldquo;Mia, 우리 강아지 산책시키러 가자!&rdquo; / Julia가 소리쳐 불렀다, / 그러나 대답이 없었다.</div>
+      <div class="gram"><div class="g1">◆ let&rsquo;s + 동사원형 (청유)</div><div class="g2">▶ <b>let&rsquo;s go walk</b> our dog</div><div class="g3">★ '~하자'; go (and) walk처럼 go + 동사원형 구어 표현</div></div>
+      <div class="gram"><div class="g1">◆ 유도부사 there + be</div><div class="g2">▶ <b>there was</b> no answer</div><div class="g3">★ '~이 없었다'; 대답이 없는 상황 제시 (발단)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">②</span>She checked her daughter&rsquo;s room and found that Mia was absorbed in her smartphone, wearing her earbuds.</div>
+      <div class="literal">She checked her daughter&rsquo;s room <span class="sl">/</span> and found that <span class="sl">/</span> Mia was absorbed in her smartphone, <span class="sl">/</span> wearing her earbuds.</div>
+      <div class="trans">그녀는 딸의 방을 확인했고 / 발견했다 / Mia가 스마트폰에 푹 빠져 있는 것을, / 이어폰을 낀 채.</div>
+      <div class="gram"><div class="g1">◆ be absorbed in (~에 몰두하다)</div><div class="g2">▶ Mia <b>was absorbed in</b> her smartphone</div><div class="g3">★ 수동형 숙어; '~에 빠져 있다'</div></div>
+      <div class="gram"><div class="g1">◆ 분사구문 (동시동작)</div><div class="g2">▶ ~, <b>wearing</b> her earbuds</div><div class="g3">★ '이어폰을 낀 채'; and she was wearing의 분사구문</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">③</span>Julia was concerned about her daughter.</div>
+      <div class="literal">Julia was concerned <span class="sl">/</span> about her daughter.</div>
+      <div class="trans">Julia는 걱정했다 / 자기 딸에 대해.</div>
+      <div class="gram"><div class="g1">◆ be concerned about (~을 걱정하다)</div><div class="g2">▶ was <b>concerned about</b> her daughter</div><div class="g3">★ concerned with(~와 관련된)와 구별</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">④</span>She turned to her husband, Sam.</div>
+      <div class="literal">She turned to <span class="sl">/</span> her husband, Sam.</div>
+      <div class="trans">그녀는 ~에게 돌아섰다 / 남편 Sam에게.</div>
+      <div class="gram"><div class="g1">◆ turn to (~에게 향하다/의지하다)</div><div class="g2">▶ <b>turned to</b> her husband, Sam</div><div class="g3">★ her husband와 Sam은 동격</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑤</span>&ldquo;Mia seems to live inside her phone, not with us.&rdquo;</div>
+      <div class="literal">&ldquo;Mia seems to live <span class="sl">/</span> inside her phone, <span class="sl">/</span> not with us.&rdquo;</div>
+      <div class="trans">&ldquo;Mia는 사는 것 같아 / 자기 폰 안에서, / 우리와 함께가 아니라.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ seem to + 동사원형</div><div class="g2">▶ Mia <b>seems to live</b> inside her phone</div><div class="g3">★ '~처럼 보이다'; Mia = live의 주체</div></div>
+      <div class="gram"><div class="g1">◆ not A but B 변형 (대조)</div><div class="g2">▶ inside her phone, <b>not</b> with us</div><div class="g3">★ '폰 안 vs 우리와 함께'의 대조 강조</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑥</span>Sam nodded, &ldquo;I know. I feel like she is growing distant from us. Why don&rsquo;t we set up a family reading club?&rdquo;</div>
+      <div class="literal">Sam nodded, <span class="sl">/</span> &ldquo;I know. <span class="sl">/</span> I feel like she is growing distant from us. <span class="sl">/</span> Why don&rsquo;t we set up <span class="sl">/</span> a family reading club?&rdquo;</div>
+      <div class="trans">Sam이 고개를 끄덕였다, / &ldquo;나도 알아. / 그 애가 우리에게서 멀어지고 있는 것 같아. / 우리 만드는 게 어때 / 가족 독서 모임을?&rdquo;</div>
+      <div class="gram"><div class="g1">◆ feel like + 절</div><div class="g2">▶ I <b>feel like</b> she is growing distant</div><div class="g3">★ '~인 것 같다'; grow + 형용사(distant) = 점점 ~해지다</div></div>
+      <div class="gram"><div class="g1">◆ Why don&rsquo;t we ~? (제안)</div><div class="g2">▶ <b>Why don&rsquo;t we set up</b> a family reading club?</div><div class="g3">★ '~하는 게 어때?'; 독서 모임 제안 (사건의 시작)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑦</span>Julia brightened at the suggestion, and Sam promised to talk with Mia about it.</div>
+      <div class="literal">Julia brightened <span class="sl">/</span> at the suggestion, <span class="sl">/</span> and Sam promised <span class="sl">/</span> to talk with Mia about it.</div>
+      <div class="trans">Julia는 환해졌다 / 그 제안에, / 그리고 Sam은 약속했다 / Mia와 그것에 대해 이야기하기로.</div>
+      <div class="gram"><div class="g1">◆ promise to + 동사원형</div><div class="g2">▶ Sam <b>promised to talk</b> with Mia</div><div class="g3">★ '~하기로 약속하다'; 다음 단락(D)으로 이어지는 단서</div></div>
+      <div class="gram"><div class="g1">◆ brighten (자동사, 밝아지다)</div><div class="g2">▶ Julia <b>brightened</b> at the suggestion</div><div class="g3">★ 형용사 bright &rarr; 동사 brighten</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑧</span>When Sam suggested starting a family reading club, Mia immediately shook her head and said, &ldquo;No, Dad. I don&rsquo;t have time to read books. You know how busy I am with exams all semester.&rdquo;</div>
+      <div class="literal">When Sam suggested starting a family reading club, <span class="sl">/</span> Mia immediately shook her head and said, <span class="sl">/</span> &ldquo;No, Dad. I don&rsquo;t have time to read books. <span class="sl">/</span> You know how busy I am <span class="sl">/</span> with exams all semester.&rdquo;</div>
+      <div class="trans">Sam이 가족 독서 모임을 시작하자고 제안했을 때, / Mia는 즉시 고개를 저으며 말했다, / &ldquo;싫어요, 아빠. 책 읽을 시간 없어요. / 제가 얼마나 바쁜지 아시잖아요 / 학기 내내 시험으로.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ suggest + 동명사</div><div class="g2">▶ suggested <b>starting</b> a family reading club</div><div class="g3">★ suggest는 to부정사가 아니라 동명사를 목적어로</div></div>
+      <div class="gram"><div class="g1">◆ 간접의문문 (how + 형용사 + S + V)</div><div class="g2">▶ You know <b>how busy I am</b></div><div class="g3">★ know의 목적어 명사절; 어순 how busy I am</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑨</span>He didn&rsquo;t give up.</div>
+      <div class="literal">He didn&rsquo;t give up.</div>
+      <div class="trans">그는 포기하지 않았다.</div>
+      <div class="gram"><div class="g1">◆ give up (포기하다)</div><div class="g2">▶ He didn&rsquo;t <b>give up</b></div><div class="g3">★ 짧은 문장으로 Sam의 의지 강조</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑩</span>&ldquo;But wouldn&rsquo;t it be fun if we all read the same story and shared our thoughts? You could simply read for 20 minutes, maybe during your lunch break.&rdquo;</div>
+      <div class="literal">&ldquo;But wouldn&rsquo;t it be fun <span class="sl">/</span> if we all read the same story and shared our thoughts? <span class="sl">/</span> You could simply read for 20 minutes, <span class="sl">/</span> maybe during your lunch break.&rdquo;</div>
+      <div class="trans">&ldquo;하지만 재미있지 않겠니 / 우리 모두 같은 이야기를 읽고 생각을 나누면? / 그냥 20분만 읽으면 돼, / 어쩌면 점심시간에.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 가정법 과거 (if + 과거동사, would)</div><div class="g2">▶ <b>wouldn&rsquo;t it be</b> fun <b>if we ~ read</b> ~ and shared ~</div><div class="g3">★ 현재 사실과 반대되는 제안; read/shared는 가정법 과거</div></div>
+      <div class="gram"><div class="g1">◆ 조동사 could (가능성/제안)</div><div class="g2">▶ You <b>could</b> simply read for 20 minutes</div><div class="g3">★ '~하면 될 텐데'; 부드러운 제안</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑪</span>After some persuasion, Mia reluctantly agreed.</div>
+      <div class="literal">After some persuasion, <span class="sl">/</span> Mia reluctantly agreed.</div>
+      <div class="trans">약간의 설득 후에, / Mia는 마지못해 동의했다.</div>
+      <div class="gram"><div class="g1">◆ 부사 reluctantly (마지못해)</div><div class="g2">▶ Mia <b>reluctantly</b> agreed</div><div class="g3">★ 형용사 reluctant &rarr; 부사; 동의했으나 내키지 않음</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑫</span>Deep down, she knew she was spending too much time on her phone.</div>
+      <div class="literal">Deep down, <span class="sl">/</span> she knew <span class="sl">/</span> she was spending too much time <span class="sl">/</span> on her phone.</div>
+      <div class="trans">마음속 깊은 곳에서, / 그녀는 알고 있었다 / 자신이 너무 많은 시간을 쓰고 있음을 / 폰에.</div>
+      <div class="gram"><div class="g1">◆ 목적어 명사절 (접속사 that 생략)</div><div class="g2">▶ she knew (that) she was spending ~</div><div class="g3">★ knew의 목적어; spend 시간 on ~ (~에 시간을 쓰다)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑬</span>So she asked, &ldquo;Dad, can I choose the first book?&rdquo;</div>
+      <div class="literal">So she asked, <span class="sl">/</span> &ldquo;Dad, can I choose <span class="sl">/</span> the first book?&rdquo;</div>
+      <div class="trans">그래서 그녀는 물었다, / &ldquo;아빠, 제가 골라도 돼요 / 첫 책을?&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 결과 연결어 So</div><div class="g2">▶ <b>So</b> she asked</div><div class="g3">★ 동의의 결과; 책 선택권 요청 &rarr; 다음 단락(C) 단서</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑭</span>Sam gladly said, &ldquo;Yes.&rdquo;</div>
+      <div class="literal">Sam gladly said, <span class="sl">/</span> &ldquo;Yes.&rdquo;</div>
+      <div class="trans">Sam은 기꺼이 말했다, / &ldquo;그럼.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 부사 gladly (기꺼이)</div><div class="g2">▶ Sam <b>gladly</b> said</div><div class="g3">★ glad(형용사) &rarr; gladly(부사); 동사 said 수식</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑮</span>At the library, Mia scanned the shelves for nearly an hour, feeling lost among the endless titles.</div>
+      <div class="literal">At the library, <span class="sl">/</span> Mia scanned the shelves <span class="sl">/</span> for nearly an hour, <span class="sl">/</span> feeling lost <span class="sl">/</span> among the endless titles.</div>
+      <div class="trans">도서관에서, / Mia는 책장을 훑어보았다 / 거의 한 시간 동안, / 막막함을 느끼며 / 끝없는 책 제목들 사이에서.</div>
+      <div class="gram"><div class="g1">◆ 분사구문 (동시동작/이유)</div><div class="g2">▶ ~ for nearly an hour, <b>feeling</b> lost</div><div class="g3">★ '막막함을 느끼며'; feel + 형용사(lost)</div></div>
+      <div class="gram"><div class="g1">◆ 전치사 among (셋 이상 사이)</div><div class="g2">▶ <b>among</b> the endless titles</div><div class="g3">★ between(둘)과 구별; 수많은 제목들 사이</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑯</span>Then, a librarian approached and asked, &ldquo;Looking for something in particular?&rdquo;</div>
+      <div class="literal">Then, a librarian approached <span class="sl">/</span> and asked, <span class="sl">/</span> &ldquo;Looking for something in particular?&rdquo;</div>
+      <div class="trans">그때, 한 사서가 다가와 / 물었다, / &ldquo;특별히 찾으시는 것 있으세요?&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 구어체 생략 (Are you ~)</div><div class="g2">▶ &ldquo;(Are you) <b>Looking for</b> something ~?&rdquo;</div><div class="g3">★ 회화에서 Are you 생략; look for(~을 찾다)</div></div>
+      <div class="gram"><div class="g1">◆ in particular (특별히)</div><div class="g2">▶ something <b>in particular</b></div><div class="g3">★ '특정한, 특별히'; -thing 뒤에서 수식</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑰</span>&ldquo;I need a book for my family&rsquo;s reading club,&rdquo; Mia admitted.</div>
+      <div class="literal">&ldquo;I need a book <span class="sl">/</span> for my family&rsquo;s reading club,&rdquo; <span class="sl">/</span> Mia admitted.</div>
+      <div class="trans">&ldquo;가족 독서 모임에 쓸 책이 필요해요,&rdquo; / Mia가 (인정하듯) 말했다.</div>
+      <div class="gram"><div class="g1">◆ 인용문 뒤 주어-동사 (전달동사 admit)</div><div class="g2">▶ &ldquo;...,&rdquo; Mia <b>admitted</b></div><div class="g3">★ admit = (마지못해) 인정하며 말하다</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑱</span>&ldquo;What genre do you enjoy?&rdquo; she asked kindly.</div>
+      <div class="literal">&ldquo;What genre do you enjoy?&rdquo; <span class="sl">/</span> she asked kindly.</div>
+      <div class="trans">&ldquo;어떤 장르를 즐기세요?&rdquo; / 그녀가 친절하게 물었다.</div>
+      <div class="gram"><div class="g1">◆ 의문사 what + 명사 (의문형용사)</div><div class="g2">▶ <b>What genre</b> do you enjoy?</div><div class="g3">★ what이 genre를 수식하는 의문형용사</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑲</span>&ldquo;Hmm, I like mysteries,&rdquo; Mia replied.</div>
+      <div class="literal">&ldquo;Hmm, I like mysteries,&rdquo; <span class="sl">/</span> Mia replied.</div>
+      <div class="trans">&ldquo;음, 저는 미스터리를 좋아해요,&rdquo; / Mia가 대답했다.</div>
+      <div class="gram"><div class="g1">◆ 복수형 (장르 전반)</div><div class="g2">▶ I like <b>mysteries</b></div><div class="g3">★ 복수로 '미스터리 (장르의 작품들)'; 다음 책 선택의 단서</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑳</span>The librarian handed her a book titled Caf&eacute; Paris and said with a smile, &ldquo;You&rsquo;ll love this one.&rdquo;</div>
+      <div class="literal">The librarian handed her a book <span class="sl">/</span> titled Caf&eacute; Paris <span class="sl">/</span> and said with a smile, <span class="sl">/</span> &ldquo;You&rsquo;ll love this one.&rdquo;</div>
+      <div class="trans">사서는 그녀에게 책 한 권을 건넸다 / Caf&eacute; Paris라는 제목의 / 그리고 미소 지으며 말했다, / &ldquo;이거 정말 마음에 드실 거예요.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ hand + 간접목적어 + 직접목적어 (4형식)</div><div class="g2">▶ <b>handed her a book</b></div><div class="g3">★ '~에게 …을 건네다'</div></div>
+      <div class="gram"><div class="g1">◆ 과거분사구 후치수식</div><div class="g2">▶ a book <b>titled</b> Caf&eacute; Paris</div><div class="g3">★ titled가 book 수식; '~라는 제목의'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉑</span>Mia thanked her and checked it out.</div>
+      <div class="literal">Mia thanked her <span class="sl">/</span> and checked it out.</div>
+      <div class="trans">Mia는 그녀에게 고마워했고 / 그것을 대출했다.</div>
+      <div class="gram"><div class="g1">◆ check out (도서를 대출하다)</div><div class="g2">▶ <b>checked it out</b></div><div class="g3">★ 대명사 목적어는 동사와 부사 사이에 (check it out)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉒</span>Mia&rsquo;s family held their first book club meeting on Saturday afternoon.</div>
+      <div class="literal">Mia&rsquo;s family held <span class="sl">/</span> their first book club meeting <span class="sl">/</span> on Saturday afternoon.</div>
+      <div class="trans">Mia의 가족은 열었다 / 그들의 첫 독서 모임을 / 토요일 오후에.</div>
+      <div class="gram"><div class="g1">◆ hold (열다, 개최하다) - held</div><div class="g2">▶ <b>held</b> their first book club meeting</div><div class="g3">★ hold-held-held; 모임을 '개최하다'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉓</span>Everyone enjoyed the book Mia had chosen.</div>
+      <div class="literal">Everyone enjoyed the book <span class="sl">/</span> Mia had chosen.</div>
+      <div class="trans">모두가 그 책을 즐겼다 / Mia가 골랐던.</div>
+      <div class="gram"><div class="g1">◆ 목적격 관계대명사 생략 + 과거완료</div><div class="g2">▶ the book (that) Mia <b>had chosen</b></div><div class="g3">★ 즐긴 시점(과거)보다 고른 시점이 더 앞서 과거완료</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉔</span>Julia was the first to speak: &ldquo;Dr. Duvall nearly invented a drug for eternal life, yet disappeared one day and ended up running Caf&eacute; Paris. That&rsquo;s such a mystery.&rdquo;</div>
+      <div class="literal">Julia was the first to speak: <span class="sl">/</span> &ldquo;Dr. Duvall nearly invented a drug for eternal life, <span class="sl">/</span> yet disappeared one day <span class="sl">/</span> and ended up running Caf&eacute; Paris. <span class="sl">/</span> That&rsquo;s such a mystery.&rdquo;</div>
+      <div class="trans">Julia가 가장 먼저 말했다: / &ldquo;Duvall 박사는 영생의 약을 거의 발명할 뻔했어, / 그런데 어느 날 사라져서 / 결국 Caf&eacute; Paris를 운영하게 됐지. / 정말 미스터리야.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ the first to + 동사원형</div><div class="g2">▶ Julia was <b>the first to speak</b></div><div class="g3">★ '가장 먼저 ~한 사람'; to부정사가 the first 수식</div></div>
+      <div class="gram"><div class="g1">◆ end up + 동명사</div><div class="g2">▶ <b>ended up running</b> Caf&eacute; Paris</div><div class="g3">★ '결국 ~하게 되다'; 뒤에 동명사</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉕</span>Mia responded, her eyes sparkling, &ldquo;Mom, I understand him. He always dreamed of being a barista, and his dream came true.&rdquo;</div>
+      <div class="literal">Mia responded, <span class="sl">/</span> her eyes sparkling, <span class="sl">/</span> &ldquo;Mom, I understand him. <span class="sl">/</span> He always dreamed of being a barista, <span class="sl">/</span> and his dream came true.&rdquo;</div>
+      <div class="trans">Mia가 대답했다, / 그녀의 눈을 반짝이며, / &ldquo;엄마, 난 그가 이해돼요. / 그는 늘 바리스타가 되기를 꿈꿨고, / 그 꿈이 이루어진 거예요.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 독립분사구문 (with 생략, 주어+분사)</div><div class="g2">▶ Mia responded, <b>her eyes sparkling</b></div><div class="g3">★ '눈을 반짝이며'; 분사의 주어(her eyes)가 따로 있음</div></div>
+      <div class="gram"><div class="g1">◆ dream of + 동명사 / come true</div><div class="g2">▶ <b>dreamed of being</b> a barista ~ his dream <b>came true</b></div><div class="g3">★ dream of -ing(~하기를 꿈꾸다); come true(이루어지다)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉖</span>Sam supported his daughter, and their conversation grew lively.</div>
+      <div class="literal">Sam supported his daughter, <span class="sl">/</span> and their conversation grew lively.</div>
+      <div class="trans">Sam은 자기 딸을 거들었고, / 그들의 대화는 활기를 띠었다.</div>
+      <div class="gram"><div class="g1">◆ grow + 형용사 (~해지다)</div><div class="g2">▶ their conversation <b>grew lively</b></div><div class="g3">★ 2형식 grow; lively는 -ly로 끝나도 형용사(활기찬)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉗</span>During the discussion, Mia felt reconnected with her parents and already looked forward to their next book club meeting.</div>
+      <div class="literal">During the discussion, <span class="sl">/</span> Mia felt reconnected with her parents <span class="sl">/</span> and already looked forward to <span class="sl">/</span> their next book club meeting.</div>
+      <div class="trans">토론 동안, / Mia는 부모와 다시 이어졌다고 느꼈고 / 그리고 벌써 고대했다 / 그들의 다음 독서 모임을.</div>
+      <div class="gram"><div class="g1">◆ feel + 과거분사 (수동 보어)</div><div class="g2">▶ Mia <b>felt reconnected</b> with her parents</div><div class="g3">★ '다시 연결되었다고 느끼다'; 주제와 직결되는 결말</div></div>
+      <div class="gram"><div class="g1">◆ look forward to + 명사/동명사</div><div class="g2">▶ <b>looked forward to</b> their next ~ meeting</div><div class="g3">★ to는 전치사 &rarr; 뒤에 명사(구)/동명사</div></div>
+    </div>
+  </div>
+
+  <!-- 핵심단어 -->
+  <div id="p1-c3" class="tab-content">
+    <div class="sec-title">③ 핵심단어 및 표현</div>
+    <div class="word-row"><span class="w">call out</span><span class="pos">구</span><span class="mean">소리쳐 부르다</span><span class="deriv">유의어: <b>shout</b>, <b>cry out</b></span></div>
+    <div class="word-row"><span class="w">be absorbed in</span><span class="pos">구</span><span class="mean">~에 몰두하다, 푹 빠지다</span><span class="deriv">파생어: <b>absorb</b>(v.), <b>absorption</b>(n.)</span></div>
+    <div class="word-row"><span class="w">be concerned about</span><span class="pos">구</span><span class="mean">~을 걱정하다</span><span class="deriv">파생어: <b>concern</b>(v./n.)</span></div>
+    <div class="word-row"><span class="w">grow distant</span><span class="pos">구</span><span class="mean">멀어지다, 소원해지다</span><span class="deriv">파생어: <b>distance</b>(n.), <b>distant</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">set up</span><span class="pos">구</span><span class="mean">만들다, 설립하다, 시작하다</span><span class="deriv">유의어: <b>start</b>, <b>establish</b></span></div>
+    <div class="word-row"><span class="w">suggestion</span><span class="pos">n.</span><span class="mean">제안</span><span class="deriv">파생어: <b>suggest</b>(v.), <b>suggestive</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">reluctantly</span><span class="pos">adv.</span><span class="mean">마지못해, 꺼리며</span><span class="deriv">파생어: <b>reluctant</b>(adj.), <b>reluctance</b>(n.)</span></div>
+    <div class="word-row"><span class="w">persuasion</span><span class="pos">n.</span><span class="mean">설득</span><span class="deriv">파생어: <b>persuade</b>(v.), <b>persuasive</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">scan</span><span class="pos">v.</span><span class="mean">훑어보다, 살피다</span><span class="deriv">파생어: <b>scanner</b>(n.)</span></div>
+    <div class="word-row"><span class="w">genre</span><span class="pos">n.</span><span class="mean">(예술 작품의) 장르</span><span class="deriv">파생어: &mdash;</span></div>
+    <div class="word-row"><span class="w">hand</span><span class="pos">v.</span><span class="mean">건네주다</span><span class="deriv">유의어: <b>pass</b>, <b>give</b></span></div>
+    <div class="word-row"><span class="w">check out</span><span class="pos">구</span><span class="mean">(도서를) 대출하다</span><span class="deriv">반의어: <b>check in / return</b></span></div>
+    <div class="word-row"><span class="w">end up -ing</span><span class="pos">구</span><span class="mean">결국 ~하게 되다</span><span class="deriv">유의어: <b>wind up -ing</b></span></div>
+    <div class="word-row"><span class="w">look forward to</span><span class="pos">구</span><span class="mean">~을 고대하다</span><span class="deriv">★ to + 명사/동명사</span></div>
+    <div class="word-row"><span class="w">reconnect</span><span class="pos">v.</span><span class="mean">다시 연결되다, 재결합하다</span><span class="deriv">파생어: <b>connect</b>(v.), <b>connection</b>(n.)</span></div>
+  </div>
+
+  <!-- 전문해석 -->
+  <div id="p1-c4" class="tab-content">
+    <div class="sec-title">④ 전문해석</div>
+    <div class="interp">&ldquo;Mia, 우리 강아지 산책시키러 가자!&rdquo; 하고 Julia가 불렀지만 아무 대답이 없었다. 딸의 방을 들여다본 그녀는 Mia가 이어폰을 낀 채 스마트폰에 푹 빠져 있는 것을 발견했다. Julia는 딸이 걱정스러웠다. 그녀는 남편 Sam에게 돌아서서 말했다. &ldquo;Mia는 우리와 함께가 아니라 자기 폰 속에 사는 것 같아.&rdquo; Sam은 고개를 끄덕였다. &ldquo;나도 알아. 그 애가 우리에게서 점점 멀어지는 것 같아. 우리 가족 독서 모임을 만들어 보는 건 어때?&rdquo; Julia는 그 제안에 표정이 밝아졌고, Sam은 Mia와 그 일을 이야기해 보겠다고 약속했다. Sam이 가족 독서 모임을 시작하자고 제안하자, Mia는 곧바로 고개를 저으며 말했다. &ldquo;싫어요, 아빠. 책 읽을 시간 없어요. 제가 학기 내내 시험 때문에 얼마나 바쁜지 아시잖아요.&rdquo; 그는 포기하지 않았다. &ldquo;하지만 우리 모두 같은 이야기를 읽고 생각을 나누면 재미있지 않겠니? 그냥 20분만, 점심시간에라도 읽으면 돼.&rdquo; 약간의 설득 끝에 Mia는 마지못해 동의했다. 사실 마음속으로는 자신이 폰에 너무 많은 시간을 쓰고 있다는 걸 알고 있었다. 그래서 그녀는 물었다. &ldquo;아빠, 제가 첫 책을 골라도 돼요?&rdquo; Sam은 기꺼이 &ldquo;그럼&rdquo;이라고 답했다. 도서관에서 Mia는 끝없이 늘어선 책 제목들 사이에서 막막함을 느끼며 거의 한 시간 동안 책장을 훑어보았다. 그때 한 사서가 다가와 물었다. &ldquo;특별히 찾으시는 거 있으세요?&rdquo; &ldquo;가족 독서 모임에 쓸 책이 필요해요&rdquo; 하고 Mia가 털어놓았다. &ldquo;어떤 장르를 좋아하세요?&rdquo; 하고 그녀가 친절하게 물었다. &ldquo;음, 저는 미스터리를 좋아해요&rdquo; 하고 Mia가 대답했다. 사서는 Caf&eacute; Paris라는 제목의 책 한 권을 건네며 미소와 함께 말했다. &ldquo;이 책 정말 좋아하실 거예요.&rdquo; Mia는 고마워하며 그 책을 대출했다. 토요일 오후, Mia의 가족은 첫 독서 모임을 열었다. 모두가 Mia가 고른 책을 재미있게 읽었다. Julia가 가장 먼저 입을 열었다. &ldquo;Duvall 박사는 영생의 약을 거의 발명할 뻔했는데, 어느 날 사라져서는 결국 Caf&eacute; Paris를 운영하게 됐어. 정말 미스터리야.&rdquo; Mia는 눈을 반짝이며 응수했다. &ldquo;엄마, 난 그가 이해돼요. 그는 늘 바리스타가 되기를 꿈꿨고, 그 꿈이 이루어진 거잖아요.&rdquo; Sam이 딸의 말을 거들면서 대화는 활기를 띠었다. 그 토론을 나누는 동안 Mia는 부모와 다시 이어졌다고 느꼈고, 벌써 다음 독서 모임을 기다리게 되었다.</div>
+  </div>
+
+  <!-- 주제와 요지 -->
+  <div id="p1-c5" class="tab-content">
+    <div class="sec-title">⑤ 주제와 요지</div>
+    <div class="tm-card"><span class="lab">TOPIC 주제</span><p>휴대폰에 빠져 가족과 멀어진 딸이 가족 독서 모임을 통해 다시 가까워지는 이야기</p></div>
+    <div class="tm-card"><span class="lab">MAIN IDEA 요지</span><p>스마트폰에만 몰두하던 Mia는 아버지의 제안으로 시작한 가족 독서 모임에서 자신이 고른 책으로 부모와 대화를 나누며 정서적으로 다시 연결되고, 다음 모임을 기대하게 된다.</p></div>
+    <div class="tm-card"><span class="lab">STRUCTURE 이야기 흐름</span>
+      <div class="flow">
+        <div class="step"><b>발단 [A]</b> &middot; Julia와 Sam이 휴대폰에 빠진 Mia를 걱정하고 가족 독서 모임을 제안</div>
+        <div class="step"><b>전개 [D]</b> &middot; Sam이 Mia를 설득해 동의를 얻고 Mia에게 첫 책 선택권을 줌</div>
+        <div class="step"><b>전개 [C]</b> &middot; Mia가 도서관에서 사서의 추천으로 미스터리 Caf&eacute; Paris를 고름</div>
+        <div class="step"><b>결말 [B]</b> &middot; 첫 모임에서 그 책으로 활기차게 대화하며 Mia가 가족과 재연결됨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 배경지식 -->
+  <div id="p1-c6" class="tab-content">
+    <div class="sec-title">⑥ 지문의 배경지식</div>
+    <div class="bg-card"><b>가족 독서 모임(family book club)</b> &mdash; 가족 구성원이 같은 책을 읽고 생각을 나누는 활동이다. 공통의 대화 소재를 만들어 주어 세대 간 정서적 유대를 회복하는 데 도움이 된다고 알려져 있다.</div>
+    <div class="bg-card"><b>디지털 기기와 가족 소통</b> &mdash; 스마트폰 과몰입은 같은 공간에 있으면서도 대화가 단절되는 이른바 &lsquo;퍼빙(phubbing)&rsquo; 현상으로 이어질 수 있다. 함께하는 활동은 이를 완화하는 방법으로 권장된다.</div>
+    <div class="bg-card"><b>독서와 자기표현</b> &mdash; 함께 읽고 토론하는 활동은 공감 능력과 자기표현 능력을 키운다. 특히 청소년에게는 자기 생각을 안전하게 드러내는 통로가 되어, 글 속 Mia처럼 책 속 인물에 자신을 투영하기도 한다.</div>
+    <div class="bg-card"><b>이야기의 기승전결과 순서 단서</b> &mdash; 이 글은 문제 제기(걱정) &rarr; 설득 &rarr; 준비(책 고르기) &rarr; 해소(모임)로 이어지는 전형적 서사 구조를 지닌다. 글의 순서 문제에서는 시간 표현(That evening, Then, At the library 등)과 지시어가 핵심 단서가 된다.</div>
+  </div>
+
+  <!-- 변형문제 -->
+  <div id="p1-c7" class="tab-content">
+    <div class="sec-title">⑦ 변형문제 (인터랙티브)</div>
+
+    <div class="quiz-q" id="p1q1" data-answer="4">
+      <span class="qtype">글의 순서</span>
+      <div class="qtext">1. 주어진 글 (A) 다음에 이어질 순서로 가장 적절한 것은?</div>
+      <div class="passage-quote"><b>[A]</b> 휴대폰에만 빠진 Mia를 걱정한 Sam이 가족 독서 모임을 제안하고, Mia와 이야기해 보겠다고 약속한다.<br><b>(B)</b> 토요일, 첫 모임에서 Caf&eacute; Paris를 두고 활기차게 대화하며 Mia가 가족과 다시 가까워진다.<br><b>(C)</b> 도서관에서 막막해하던 Mia에게 사서가 미스터리 Caf&eacute; Paris를 추천하고, Mia가 대출한다.<br><b>(D)</b> Sam이 제안하자 Mia는 처음엔 거절하지만 설득 끝에 동의하고, 첫 책을 고르게 해 달라고 한다.</div>
+      <div class="opt" onclick="pick(this,'p1q1',0)"><span class="ci">①</span>(B) - (C) - (D)</div>
+      <div class="opt" onclick="pick(this,'p1q1',1)"><span class="ci">②</span>(C) - (B) - (D)</div>
+      <div class="opt" onclick="pick(this,'p1q1',2)"><span class="ci">③</span>(C) - (D) - (B)</div>
+      <div class="opt" onclick="pick(this,'p1q1',3)"><span class="ci">④</span>(D) - (B) - (C)</div>
+      <div class="opt" onclick="pick(this,'p1q1',4)"><span class="ci">⑤</span>(D) - (C) - (B)</div>
+      <div class="explain" id="p1q1-exp">제안·약속(A) &rarr; Mia 설득과 책 선택권 요청(D) &rarr; 도서관에서 책 선택(C) &rarr; 첫 모임과 재연결(B). 정답 ⑤.</div>
+      <button class="reset-btn" onclick="resetQuiz('p1q1')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q2" data-answer="2">
+      <span class="qtype">지칭 추론</span>
+      <div class="qtext">2. 밑줄 친 부분이 가리키는 대상이 나머지 넷과 <u>다른</u> 것은?</div>
+      <div class="passage-quote">Sam: &ldquo;I feel like <u>(a) she</u> is growing distant from us.&rdquo; ~ Sam supported <u>(b) his daughter</u>. ~ Mia thanked <u>(c) her</u> and checked it out. ~ &ldquo;You know how busy <u>(d) I</u> am with exams.&rdquo; ~ Deep down, <u>(e) she</u> knew she was spending too much time on her phone.</div>
+      <div class="opt" onclick="pick(this,'p1q2',0)"><span class="ci">①</span>(a) she</div>
+      <div class="opt" onclick="pick(this,'p1q2',1)"><span class="ci">②</span>(b) his daughter</div>
+      <div class="opt" onclick="pick(this,'p1q2',2)"><span class="ci">③</span>(c) her</div>
+      <div class="opt" onclick="pick(this,'p1q2',3)"><span class="ci">④</span>(d) I</div>
+      <div class="opt" onclick="pick(this,'p1q2',4)"><span class="ci">⑤</span>(e) she</div>
+      <div class="explain" id="p1q2-exp">(a)(b)(d)(e)는 모두 Mia를 가리키지만, (c) her는 책을 추천해 준 사서(librarian)를 가리킨다. 정답 ③.</div>
+      <button class="reset-btn" onclick="resetQuiz('p1q2')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q3" data-answer="2">
+      <span class="qtype">내용 불일치</span>
+      <div class="qtext">3. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+      <div class="opt" onclick="pick(this,'p1q3',0)"><span class="ci">①</span>Julia는 Mia가 이어폰을 끼고 스마트폰에 빠져 있는 것을 보고 걱정했다.</div>
+      <div class="opt" onclick="pick(this,'p1q3',1)"><span class="ci">②</span>Mia는 처음에 시험으로 바쁘다며 독서 모임을 거절했다.</div>
+      <div class="opt" onclick="pick(this,'p1q3',2)"><span class="ci">③</span>Mia는 도서관에서 사서의 도움 없이 직접 공상과학 소설을 골랐다.</div>
+      <div class="opt" onclick="pick(this,'p1q3',3)"><span class="ci">④</span>사서는 Mia에게 Caf&eacute; Paris라는 책을 건네주었다.</div>
+      <div class="opt" onclick="pick(this,'p1q3',4)"><span class="ci">⑤</span>첫 모임에서 Mia는 부모와 다시 가까워졌다고 느꼈다.</div>
+      <div class="explain" id="p1q3-exp">Mia는 미스터리를 좋아한다고 했고 사서가 추천한 Caf&eacute; Paris를 골랐다. '사서 도움 없이 공상과학을 골랐다'는 ③은 불일치. 정답 ③.</div>
+      <button class="reset-btn" onclick="resetQuiz('p1q3')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q4" data-answer="0">
+      <span class="qtype">심경 변화</span>
+      <div class="qtext">4. 윗글에 나타난 Mia의 심경 변화로 가장 적절한 것은?</div>
+      <div class="opt" onclick="pick(this,'p1q4',0)"><span class="ci">①</span>거리감을 느끼는(distant) &rarr; 다시 가까워진(reconnected)</div>
+      <div class="opt" onclick="pick(this,'p1q4',1)"><span class="ci">②</span>신이 난(excited) &rarr; 실망한(disappointed)</div>
+      <div class="opt" onclick="pick(this,'p1q4',2)"><span class="ci">③</span>긴장한(nervous) &rarr; 화난(angry)</div>
+      <div class="opt" onclick="pick(this,'p1q4',3)"><span class="ci">④</span>자랑스러운(proud) &rarr; 부끄러운(ashamed)</div>
+      <div class="opt" onclick="pick(this,'p1q4',4)"><span class="ci">⑤</span>기대하는(hopeful) &rarr; 좌절한(frustrated)</div>
+      <div class="explain" id="p1q4-exp">처음 휴대폰에만 빠져 가족과 거리를 두던 Mia가 모임 후 부모와 다시 이어졌다고 느끼므로, '거리감 &rarr; 재연결'이 적절. 정답 ①.</div>
+      <button class="reset-btn" onclick="resetQuiz('p1q4')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q5" data-answer="3">
+      <span class="qtype">어법 오류</span>
+      <div class="qtext">5. 밑줄 친 부분 중, 어법상 틀린 것은?</div>
+      <div class="passage-quote">Julia found that Mia <u>① was</u> absorbed in her smartphone, <u>② wearing</u> her earbuds. Sam promised <u>③ to talk</u> with Mia. The librarian handed her a book <u>④ titling</u> Caf&eacute; Paris. During the discussion, Mia felt <u>⑤ reconnected</u> with her parents.</div>
+      <div class="opt" onclick="pick(this,'p1q5',0)"><span class="ci">①</span>was</div>
+      <div class="opt" onclick="pick(this,'p1q5',1)"><span class="ci">②</span>wearing</div>
+      <div class="opt" onclick="pick(this,'p1q5',2)"><span class="ci">③</span>to talk</div>
+      <div class="opt" onclick="pick(this,'p1q5',3)"><span class="ci">④</span>titling</div>
+      <div class="opt" onclick="pick(this,'p1q5',4)"><span class="ci">⑤</span>reconnected</div>
+      <div class="explain" id="p1q5-exp">책은 '제목이 붙여진' 대상이므로 능동의 titling이 아니라 과거분사 titled가 되어야 한다. 정답 ④. (① be absorbed in, ② 분사구문 wearing, ③ promise to talk, ⑤ feel + p.p. 모두 올바름)</div>
+      <button class="reset-btn" onclick="resetQuiz('p1q5')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 1 &middot; 빈칸 요약</span>
+      <div class="qtext">윗글의 내용을 요약한 다음 문장의 빈칸 (A), (B)를 완성하시오.</div>
+      <div class="cond">조건: 각 빈칸에 본문에 나온 단어를 활용하여 한 단어로 쓸 것.</div>
+      <div class="summ">Worried that Mia was growing (A) <u>__________</u> from the family because of her phone, her parents started a reading club; through it, Mia chose and discussed a book and finally felt (B) <u>__________</u> with her parents.</div>
+      <textarea placeholder="(A) / (B) 답을 적어 보세요"></textarea>
+      <button class="ans-btn" onclick="toggleAns('p1e1')">모범답안 보기</button>
+      <div class="model-ans" id="p1e1"><span class="ml">모범답안</span>(A) distant &nbsp;(B) reconnected<br>&rarr; 휴대폰 때문에 가족과 멀어지던(distant) Mia가 독서 모임을 통해 부모와 다시 연결되었다고(reconnected) 느꼈다.</div>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 2 &middot; 영작</span>
+      <div class="qtext">Mia가 가족과 다시 가까워지게 된 계기가 무엇인지 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 20단어 내외.</div>
+      <textarea placeholder="Write your answer in English..."></textarea>
+      <button class="ans-btn" onclick="toggleAns('p1e2')">모범답안 보기</button>
+      <div class="model-ans" id="p1e2"><span class="ml">모범답안</span>The family reading club, where Mia chose and discussed a book with her parents, helped her feel reconnected with them.</div>
+    </div>
+  </div>
+</section>
+
+<section id="p2" class="passage">
+  <div class="p-head">
+    <div class="pid">20-1</div>
+    <h2>동물보호소의 하루</h2>
+    <div class="ko">Elaine Learns to Let It Out</div>
+  </div>
+  <div class="tabs">
+    <button id="p2-tb1" class="on" onclick="showTab('p2',1)">① 전문</button>
+    <button id="p2-tb2" onclick="showTab('p2',2)">② 문장분석</button>
+    <button id="p2-tb3" onclick="showTab('p2',3)">③ 핵심단어 표현</button>
+    <button id="p2-tb4" onclick="showTab('p2',4)">④ 전문해석</button>
+    <button id="p2-tb5" onclick="showTab('p2',5)">⑤ 주제와 요지</button>
+    <button id="p2-tb6" onclick="showTab('p2',6)">⑥ 배경지식</button>
+    <button id="p2-tb7" onclick="showTab('p2',7)">⑦ 변형문제</button>
+  </div>
+
+  <!-- 전문 -->
+  <div id="p2-c1" class="tab-content on">
+    <div class="sec-title">① 전문 (Full Text)</div>
+    <div class="fix-note">글의 순서: <span class="fix">(A) &rarr; (D) &rarr; (C) &rarr; (B)</span> &nbsp;|&nbsp; 책임을 맡음(A) &rarr; 첫날 고양이를 거절(D) &rarr; 거절 장면과 갈등(C) &rarr; 감정을 털어놓는 결말(B). 아래는 올바른 순서로 이어 붙인 완성 지문입니다.</div>
+    <div class="full-box">
+      <span class="para">(A)</span><span class="snum">①</span>The manager of the Humane Society was out of town for two weeks, and Elaine was placed in charge. <span class="snum">②</span>Since she had taken on this responsibility before, she was familiar with the challenges she might encounter &mdash; impounding stray animals, reuniting pets with their owners, informing people their pet hadn&rsquo;t been found, accepting animals from those who could no longer care for them, or turning animals away when the shelter was full. <span class="snum">③</span>Though she found the work demanding, she handled these situations with confidence and calm. <span class="para">(D)</span><span class="snum">④</span>On the first day of the manager&rsquo;s absence, everything was running smoothly until a woman arrived with a cat and asked to leave it at the shelter. <span class="snum">⑤</span>Elaine&rsquo;s first question was whether the cat was a stray or not, since the shelter was obligated to take in strays but could refuse owned pets. <span class="snum">⑥</span>The woman said it was her cat and explained that she was moving and couldn&rsquo;t take it with her &mdash; a common excuse. <span class="snum">⑦</span>Although the shelter sometimes accepted pets in such cases, it was already housing over ninety cats, nearly double its capacity of fifty, so Elaine had to politely refuse. <span class="para">(C)</span><span class="snum">⑧</span>Elaine calmly explained that there was no space available, but the woman became visibly upset and said, &ldquo;If you don&rsquo;t take this cat, I&rsquo;ll just have to let it go somewhere.&rdquo; <span class="snum">⑨</span>Although such statements were sadly not unusual, they always troubled Elaine. <span class="snum">⑩</span>Still, she maintained professionalism, offered contact information for other shelters, and tried to help. <span class="snum">⑪</span>The woman complained the alternatives were too far and repeated she had no other choice. <span class="snum">⑫</span>Elaine then suggested the shelter might find a volunteer to transport the cat. <span class="snum">⑬</span>In response, the woman, showing her frustration toward her, placed the cat&rsquo;s kennel in front of her, raised her voice, and left the shelter. <span class="para">(B)</span><span class="snum">⑭</span>Elaine could no longer hold it in. <span class="snum">⑮</span>She gently put the cat in a kennel and brought it to the back isolation area. <span class="snum">⑯</span>Then she went to the back room and called the absent manager, who encouraged her to let it all out. <span class="snum">⑰</span>Elaine shared what happened and released her emotions while the manager listened. <span class="snum">⑱</span>She felt much better afterward and was relieved to have someone she could talk to without fear of judgment. <span class="snum">⑲</span>Since then, the manager has encouraged staff to come to her if they need to release emotions kept in at work &mdash; and she listens.
+    </div>
+  </div>
+
+  <!-- 문장분석 -->
+  <div id="p2-c2" class="tab-content">
+    <div class="sec-title">② 문장분석 (전 19문장)</div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">①</span>The manager of the Humane Society was out of town for two weeks, and Elaine was placed in charge.</div>
+      <div class="literal">The manager of the Humane Society <span class="sl">/</span> was out of town for two weeks, <span class="sl">/</span> and Elaine was placed in charge.</div>
+      <div class="trans">동물보호소의 매니저는 / 2주간 출타 중이었고, / Elaine이 책임자로 임명되었다.</div>
+      <div class="gram"><div class="g1">◆ be out of town (출타 중이다)</div><div class="g2">▶ was <b>out of town</b> for two weeks</div><div class="g3">★ for + 기간; '2주 동안'</div></div>
+      <div class="gram"><div class="g1">◆ be placed in charge (수동, 책임을 맡다)</div><div class="g2">▶ Elaine <b>was placed in charge</b></div><div class="g3">★ in charge = 담당하는; 사건의 배경 설정</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">②</span>Since she had taken on this responsibility before, she was familiar with the challenges she might encounter &mdash; impounding stray animals, reuniting pets with their owners, informing people their pet hadn&rsquo;t been found, accepting animals from those who could no longer care for them, or turning animals away when the shelter was full.</div>
+      <div class="literal">Since she had taken on this responsibility before, <span class="sl">/</span> she was familiar with the challenges <span class="sl">/</span> she might encounter &mdash; <span class="sl">/</span> impounding stray animals, <span class="sl">/</span> reuniting pets with their owners, <span class="sl">/</span> informing people their pet hadn&rsquo;t been found, <span class="sl">/</span> accepting animals from those who could no longer care for them, <span class="sl">/</span> or turning animals away when the shelter was full.</div>
+      <div class="trans">전에 이 책임을 맡아 본 적이 있었기에, / 그녀는 그 어려움들에 익숙했다 / 마주칠 수 있는 &mdash; / 길 잃은 동물을 수용하기, / 반려동물을 주인과 재회시키기, / 사람들에게 반려동물을 못 찾았다고 알리기, / 더는 돌볼 수 없는 사람들로부터 동물을 받기, / 또는 보호소가 가득 찼을 때 동물을 돌려보내기.</div>
+      <div class="gram"><div class="g1">◆ 이유 접속사 Since + 과거완료</div><div class="g2">▶ <b>Since</b> she <b>had taken on</b> this responsibility before</div><div class="g3">★ '~했었기 때문에'; 경험이 더 앞선 시점이라 과거완료</div></div>
+      <div class="gram"><div class="g1">◆ 동명사 병렬 (challenges의 구체 나열)</div><div class="g2">▶ <b>impounding</b> ~, <b>reuniting</b> ~, <b>informing</b> ~, <b>accepting</b> ~, or <b>turning</b> away ~</div><div class="g3">★ 다섯 개의 동명사가 대등 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">③</span>Though she found the work demanding, she handled these situations with confidence and calm.</div>
+      <div class="literal">Though she found the work demanding, <span class="sl">/</span> she handled these situations <span class="sl">/</span> with confidence and calm.</div>
+      <div class="trans">비록 그 일이 힘들다고 느꼈지만, / 그녀는 이런 상황들을 처리했다 / 자신감과 침착함으로.</div>
+      <div class="gram"><div class="g1">◆ 양보 접속사 Though + find + O + 형용사</div><div class="g2">▶ <b>Though</b> she <b>found</b> the work <b>demanding</b></div><div class="g3">★ find + O + 형용사(5형식); demanding(힘든)</div></div>
+      <div class="gram"><div class="g1">◆ with + 추상명사 (= 부사)</div><div class="g2">▶ <b>with confidence and calm</b></div><div class="g3">★ with confidence = confidently; 침착하게 대처함</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">④</span>On the first day of the manager&rsquo;s absence, everything was running smoothly until a woman arrived with a cat and asked to leave it at the shelter.</div>
+      <div class="literal">On the first day of the manager&rsquo;s absence, <span class="sl">/</span> everything was running smoothly <span class="sl">/</span> until a woman arrived with a cat <span class="sl">/</span> and asked to leave it at the shelter.</div>
+      <div class="trans">매니저가 부재한 첫날, / 모든 것이 순조롭게 돌아가고 있었다 / 한 여성이 고양이를 데리고 올 때까지 / 그리고 그것을 보호소에 맡기게 해 달라고 요청할 (때까지).</div>
+      <div class="gram"><div class="g1">◆ 접속사 until (~할 때까지)</div><div class="g2">▶ running smoothly <b>until</b> a woman arrived</div><div class="g3">★ 순조롭던 상황이 깨지는 전환점</div></div>
+      <div class="gram"><div class="g1">◆ ask to + 동사원형</div><div class="g2">▶ <b>asked to leave</b> it at the shelter</div><div class="g3">★ '~하게 해 달라고 요청하다'; 사건의 발단(D)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑤</span>Elaine&rsquo;s first question was whether the cat was a stray or not, since the shelter was obligated to take in strays but could refuse owned pets.</div>
+      <div class="literal">Elaine&rsquo;s first question was <span class="sl">/</span> whether the cat was a stray or not, <span class="sl">/</span> since the shelter was obligated to take in strays <span class="sl">/</span> but could refuse owned pets.</div>
+      <div class="trans">Elaine의 첫 질문은 ~였다 / 그 고양이가 길 잃은 동물인지 아닌지, / 보호소는 길 잃은 동물을 받아들일 의무가 있었지만 / 주인 있는 반려동물은 거절할 수 있었기 때문에.</div>
+      <div class="gram"><div class="g1">◆ whether ~ or not (명사절, ~인지 아닌지)</div><div class="g2">▶ <b>whether</b> the cat was a stray <b>or not</b></div><div class="g3">★ be동사의 보어로 쓰인 명사절</div></div>
+      <div class="gram"><div class="g1">◆ be obligated to + 동사원형</div><div class="g2">▶ was <b>obligated to take in</b> strays</div><div class="g3">★ '~할 의무가 있다'; take in(받아들이다)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑥</span>The woman said it was her cat and explained that she was moving and couldn&rsquo;t take it with her &mdash; a common excuse.</div>
+      <div class="literal">The woman said it was her cat <span class="sl">/</span> and explained that <span class="sl">/</span> she was moving <span class="sl">/</span> and couldn&rsquo;t take it with her &mdash; <span class="sl">/</span> a common excuse.</div>
+      <div class="trans">그 여성은 자기 고양이라고 말했고 / 설명했다 / 자신이 이사하는 중이라 / 그것을 데려갈 수 없다고 &mdash; / 흔한 핑계였다.</div>
+      <div class="gram"><div class="g1">◆ 동사 + that절 / 시제 일치</div><div class="g2">▶ explained <b>that</b> she <b>was</b> moving and <b>couldn&rsquo;t</b> take ~</div><div class="g3">★ 주절 과거에 맞춰 종속절도 과거</div></div>
+      <div class="gram"><div class="g1">◆ 동격 명사구 (대시로 부연)</div><div class="g2">▶ ~ couldn&rsquo;t take it with her &mdash; <b>a common excuse</b></div><div class="g3">★ 앞 내용 전체를 '흔한 핑계'로 평가하는 동격</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑦</span>Although the shelter sometimes accepted pets in such cases, it was already housing over ninety cats, nearly double its capacity of fifty, so Elaine had to politely refuse.</div>
+      <div class="literal">Although the shelter sometimes accepted pets in such cases, <span class="sl">/</span> it was already housing over ninety cats, <span class="sl">/</span> nearly double its capacity of fifty, <span class="sl">/</span> so Elaine had to politely refuse.</div>
+      <div class="trans">비록 보호소가 그런 경우 가끔 반려동물을 받기도 했지만, / 이미 90마리가 넘는 고양이를 수용하고 있었다, / 정원 50마리의 거의 두 배인, / 그래서 Elaine은 정중히 거절해야 했다.</div>
+      <div class="gram"><div class="g1">◆ 양보 Although + 결과 so</div><div class="g2">▶ <b>Although</b> ~ accepted pets ~, ~ <b>so</b> Elaine had to refuse</div><div class="g3">★ 과밀 상태가 거절의 직접 이유</div></div>
+      <div class="gram"><div class="g1">◆ 배수 표현 + have to</div><div class="g2">▶ nearly <b>double its capacity</b> ~ <b>had to</b> politely refuse</div><div class="g3">★ double its capacity(정원의 두 배); '~해야 했다'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑧</span>Elaine calmly explained that there was no space available, but the woman became visibly upset and said, &ldquo;If you don&rsquo;t take this cat, I&rsquo;ll just have to let it go somewhere.&rdquo;</div>
+      <div class="literal">Elaine calmly explained that <span class="sl">/</span> there was no space available, <span class="sl">/</span> but the woman became visibly upset and said, <span class="sl">/</span> &ldquo;If you don&rsquo;t take this cat, <span class="sl">/</span> I&rsquo;ll just have to let it go somewhere.&rdquo;</div>
+      <div class="trans">Elaine은 차분히 설명했다 / 이용 가능한 공간이 없다고, / 그러나 그 여성은 눈에 띄게 화가 나서 말했다, / &ldquo;이 고양이를 안 받으면, / 난 그냥 어딘가에 풀어 버릴 수밖에 없어요.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 형용사 후치수식 (-able)</div><div class="g2">▶ no space <b>available</b></div><div class="g3">★ available이 space를 뒤에서 수식</div></div>
+      <div class="gram"><div class="g1">◆ 조건절 if + 현재 / 주절 will</div><div class="g2">▶ <b>If</b> you don&rsquo;t take ~, I<b>&rsquo;ll</b> have to let it go</div><div class="g3">★ 단순 조건문; let + O + 동사원형(let it go)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑨</span>Although such statements were sadly not unusual, they always troubled Elaine.</div>
+      <div class="literal">Although such statements were sadly not unusual, <span class="sl">/</span> they always troubled Elaine.</div>
+      <div class="trans">그런 말들이 안타깝게도 드물지 않았지만, / 그것들은 늘 Elaine을 괴롭혔다.</div>
+      <div class="gram"><div class="g1">◆ 이중부정 (not unusual = 흔한)</div><div class="g2">▶ <b>not unusual</b></div><div class="g3">★ '드물지 않은' = 자주 있는; 강한 긍정 의미</div></div>
+      <div class="gram"><div class="g1">◆ 동사 trouble (괴롭히다)</div><div class="g2">▶ they always <b>troubled</b> Elaine</div><div class="g3">★ 무생물 주어(they) + trouble + 사람</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑩</span>Still, she maintained professionalism, offered contact information for other shelters, and tried to help.</div>
+      <div class="literal">Still, she maintained professionalism, <span class="sl">/</span> offered contact information for other shelters, <span class="sl">/</span> and tried to help.</div>
+      <div class="trans">그래도, 그녀는 전문성을 유지했고, / 다른 보호소들의 연락처를 제공했으며, / 도우려 애썼다.</div>
+      <div class="gram"><div class="g1">◆ 연결 부사 Still (그럼에도)</div><div class="g2">▶ <b>Still</b>, she maintained professionalism</div><div class="g3">★ 괴로움에도 불구하고 프로답게 대응</div></div>
+      <div class="gram"><div class="g1">◆ 과거동사 병렬</div><div class="g2">▶ <b>maintained</b> ~, <b>offered</b> ~, and <b>tried</b> to help</div><div class="g3">★ 세 동사가 and로 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑪</span>The woman complained the alternatives were too far and repeated she had no other choice.</div>
+      <div class="literal">The woman complained <span class="sl">/</span> the alternatives were too far <span class="sl">/</span> and repeated <span class="sl">/</span> she had no other choice.</div>
+      <div class="trans">그 여성은 불평했다 / 대안들이 너무 멀다고 / 그리고 반복해서 말했다 / 자신에게 다른 선택지가 없다고.</div>
+      <div class="gram"><div class="g1">◆ 목적어 명사절 (that 생략) 병렬</div><div class="g2">▶ complained (that) ~ and repeated (that) ~</div><div class="g3">★ complain/repeat 뒤 that절의 that 생략</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑫</span>Elaine then suggested the shelter might find a volunteer to transport the cat.</div>
+      <div class="literal">Elaine then suggested <span class="sl">/</span> the shelter might find a volunteer <span class="sl">/</span> to transport the cat.</div>
+      <div class="trans">그러자 Elaine은 제안했다 / 보호소가 자원봉사자를 찾을 수도 있다고 / 그 고양이를 운송할.</div>
+      <div class="gram"><div class="g1">◆ suggest + (that)절 (제안)</div><div class="g2">▶ suggested (that) the shelter <b>might find</b> a volunteer</div><div class="g3">★ 여기서는 사실 가능성 제안 (might)</div></div>
+      <div class="gram"><div class="g1">◆ 형용사적 to부정사</div><div class="g2">▶ a volunteer <b>to transport</b> the cat</div><div class="g3">★ '운송할 (자원봉사자)'; volunteer 수식</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑬</span>In response, the woman, showing her frustration toward her, placed the cat&rsquo;s kennel in front of her, raised her voice, and left the shelter.</div>
+      <div class="literal">In response, <span class="sl">/</span> the woman, showing her frustration toward her, <span class="sl">/</span> placed the cat&rsquo;s kennel in front of her, <span class="sl">/</span> raised her voice, <span class="sl">/</span> and left the shelter.</div>
+      <div class="trans">이에 대한 반응으로, / 그 여성은 Elaine에게 좌절감을 드러내며, / 고양이 케이지를 그녀 앞에 놓고, / 언성을 높였으며, / 보호소를 떠났다.</div>
+      <div class="gram"><div class="g1">◆ 분사구문 (동시동작)</div><div class="g2">▶ the woman, <b>showing</b> her frustration toward her, ~</div><div class="g3">★ '~을 드러내며'; 주어 the woman 부연</div></div>
+      <div class="gram"><div class="g1">◆ 과거동사 병렬 (행동의 연속)</div><div class="g2">▶ <b>placed</b> ~, <b>raised</b> ~, and <b>left</b> ~</div><div class="g3">★ 세 동작이 시간 순으로 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑭</span>Elaine could no longer hold it in.</div>
+      <div class="literal">Elaine could no longer <span class="sl">/</span> hold it in.</div>
+      <div class="trans">Elaine은 더 이상 / 그것(감정)을 참을 수 없었다.</div>
+      <div class="gram"><div class="g1">◆ no longer (더 이상 ~않다) / hold in</div><div class="g2">▶ could <b>no longer</b> <b>hold it in</b></div><div class="g3">★ hold ~ in = (감정을) 억누르다; 결말부의 전환점</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑮</span>She gently put the cat in a kennel and brought it to the back isolation area.</div>
+      <div class="literal">She gently put the cat in a kennel <span class="sl">/</span> and brought it to the back isolation area.</div>
+      <div class="trans">그녀는 고양이를 케이지에 살며시 넣고 / 그것을 뒤쪽 격리 구역으로 데려갔다.</div>
+      <div class="gram"><div class="g1">◆ 과거동사 병렬 (put-put / bring-brought)</div><div class="g2">▶ <b>put</b> the cat in a kennel and <b>brought</b> it ~</div><div class="g3">★ put은 원형/과거 동형; 불규칙 bring-brought</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑯</span>Then she went to the back room and called the absent manager, who encouraged her to let it all out.</div>
+      <div class="literal">Then she went to the back room <span class="sl">/</span> and called the absent manager, <span class="sl">/</span> who encouraged her to let it all out.</div>
+      <div class="trans">그러고 나서 그녀는 뒷방으로 가서 / 부재중인 매니저에게 전화했고, / 그(매니저)는 그녀에게 다 털어놓으라고 격려했다.</div>
+      <div class="gram"><div class="g1">◆ 계속적 용법 관계대명사 who</div><div class="g2">▶ the manager, <b>who</b> encouraged her ~</div><div class="g3">★ 앞 명사(manager) 부연; 콤마 주의</div></div>
+      <div class="gram"><div class="g1">◆ encourage + O + to부정사 / let it out</div><div class="g2">▶ encouraged her <b>to let it all out</b></div><div class="g3">★ '~하도록 격려하다'; let it out(감정을 분출하다)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑰</span>Elaine shared what happened and released her emotions while the manager listened.</div>
+      <div class="literal">Elaine shared what happened <span class="sl">/</span> and released her emotions <span class="sl">/</span> while the manager listened.</div>
+      <div class="trans">Elaine은 무슨 일이 있었는지 이야기했고 / 자신의 감정을 분출했다 / 매니저가 들어 주는 동안.</div>
+      <div class="gram"><div class="g1">◆ 관계대명사 what (선행사 포함)</div><div class="g2">▶ shared <b>what happened</b></div><div class="g3">★ what = the thing(s) that; '~한 것'</div></div>
+      <div class="gram"><div class="g1">◆ 접속사 while (~하는 동안)</div><div class="g2">▶ <b>while</b> the manager listened</div><div class="g3">★ 동시에 일어나는 두 동작</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑱</span>She felt much better afterward and was relieved to have someone she could talk to without fear of judgment.</div>
+      <div class="literal">She felt much better afterward <span class="sl">/</span> and was relieved <span class="sl">/</span> to have someone <span class="sl">/</span> she could talk to <span class="sl">/</span> without fear of judgment.</div>
+      <div class="trans">그녀는 그 후 한결 나아졌다고 느꼈고 / 안도했다 / 누군가가 있다는 것에 / 자신이 이야기할 수 있는 / 비난에 대한 두려움 없이.</div>
+      <div class="gram"><div class="g1">◆ 비교급 강조 much + better</div><div class="g2">▶ felt <b>much better</b></div><div class="g3">★ much/far/a lot이 비교급 강조</div></div>
+      <div class="gram"><div class="g1">◆ 감정형용사 + to부정사 (이유)</div><div class="g2">▶ was <b>relieved to have</b> someone (whom) she could talk to</div><div class="g3">★ '~해서 안도하다'; 목적격 관대 생략, 전치사 to</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑲</span>Since then, the manager has encouraged staff to come to her if they need to release emotions kept in at work &mdash; and she listens.</div>
+      <div class="literal">Since then, the manager has encouraged staff <span class="sl">/</span> to come to her <span class="sl">/</span> if they need to release emotions <span class="sl">/</span> kept in at work &mdash; <span class="sl">/</span> and she listens.</div>
+      <div class="trans">그 이후로, 매니저는 직원들을 격려해 왔다 / 자기에게 오라고 / 그들이 감정을 분출할 필요가 있으면 / 직장에서 억눌린 (감정을) &mdash; / 그리고 그녀는 들어 준다.</div>
+      <div class="gram"><div class="g1">◆ Since then + 현재완료</div><div class="g2">▶ Since then, the manager <b>has encouraged</b> staff</div><div class="g3">★ 그때 이후 지금까지 이어지는 변화 (교훈)</div></div>
+      <div class="gram"><div class="g1">◆ 과거분사구 후치수식</div><div class="g2">▶ emotions <b>kept in</b> at work</div><div class="g3">★ kept in이 emotions 수식; '억눌린 감정'</div></div>
+    </div>
+  </div>
+
+  <!-- 핵심단어 -->
+  <div id="p2-c3" class="tab-content">
+    <div class="sec-title">③ 핵심단어 및 표현</div>
+    <div class="word-row"><span class="w">in charge</span><span class="pos">구</span><span class="mean">담당하는, 책임지는</span><span class="deriv">★ be placed/put in charge</span></div>
+    <div class="word-row"><span class="w">take on</span><span class="pos">구</span><span class="mean">(책임을) 맡다, 떠맡다</span><span class="deriv">유의어: <b>assume</b>, <b>undertake</b></span></div>
+    <div class="word-row"><span class="w">be familiar with</span><span class="pos">구</span><span class="mean">~에 익숙하다, 잘 알다</span><span class="deriv">파생어: <b>familiar</b>(adj.), <b>familiarity</b>(n.)</span></div>
+    <div class="word-row"><span class="w">impound</span><span class="pos">v.</span><span class="mean">수용하다, 가둬 두다</span><span class="deriv">파생어: <b>impoundment</b>(n.)</span></div>
+    <div class="word-row"><span class="w">stray</span><span class="pos">n./adj.</span><span class="mean">길 잃은 동물; 길 잃은</span><span class="deriv">유의어: <b>strayed</b></span></div>
+    <div class="word-row"><span class="w">turn away</span><span class="pos">구</span><span class="mean">돌려보내다, 받아들이지 않다</span><span class="deriv">반의어: <b>take in</b></span></div>
+    <div class="word-row"><span class="w">demanding</span><span class="pos">adj.</span><span class="mean">부담이 큰, 힘든</span><span class="deriv">파생어: <b>demand</b>(v./n.)</span></div>
+    <div class="word-row"><span class="w">be obligated to</span><span class="pos">구</span><span class="mean">~할 의무가 있다</span><span class="deriv">파생어: <b>obligation</b>(n.), <b>oblige</b>(v.)</span></div>
+    <div class="word-row"><span class="w">capacity</span><span class="pos">n.</span><span class="mean">수용 능력, 정원</span><span class="deriv">유의어: <b>limit</b></span></div>
+    <div class="word-row"><span class="w">refuse</span><span class="pos">v.</span><span class="mean">거절하다, 거부하다</span><span class="deriv">파생어: <b>refusal</b>(n.)</span></div>
+    <div class="word-row"><span class="w">visibly</span><span class="pos">adv.</span><span class="mean">눈에 띄게, 뚜렷이</span><span class="deriv">파생어: <b>visible</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">maintain</span><span class="pos">v.</span><span class="mean">유지하다, 지키다</span><span class="deriv">파생어: <b>maintenance</b>(n.)</span></div>
+    <div class="word-row"><span class="w">alternative</span><span class="pos">n.</span><span class="mean">대안, 선택지</span><span class="deriv">파생어: <b>alternate</b>(v./adj.)</span></div>
+    <div class="word-row"><span class="w">hold (it) in</span><span class="pos">구</span><span class="mean">(감정을) 참다, 억누르다</span><span class="deriv">반의어: <b>let it out</b>(털어놓다)</span></div>
+    <div class="word-row"><span class="w">relieved</span><span class="pos">adj.</span><span class="mean">안도하는</span><span class="deriv">파생어: <b>relieve</b>(v.), <b>relief</b>(n.)</span></div>
+  </div>
+
+  <!-- 전문해석 -->
+  <div id="p2-c4" class="tab-content">
+    <div class="sec-title">④ 전문해석</div>
+    <div class="interp">동물보호소의 매니저가 2주간 자리를 비우게 되어 Elaine이 책임자를 맡았다. 전에도 이 책임을 맡아 본 적이 있었기에, 그녀는 자신이 마주칠 만한 어려움들 &mdash; 길 잃은 동물을 수용하기, 반려동물을 주인과 재회시키기, 사람들에게 반려동물을 찾지 못했다고 알리기, 더는 동물을 돌볼 수 없게 된 사람들로부터 동물을 받기, 또는 보호소가 가득 찼을 때 동물을 돌려보내기 &mdash; 에 익숙했다. 그 일이 힘들다고 느꼈지만, 그녀는 이런 상황들을 자신감 있고 침착하게 처리했다. 매니저가 부재한 첫날, 한 여성이 고양이를 데리고 와 보호소에 맡기게 해 달라고 할 때까지는 모든 것이 순조롭게 돌아갔다. Elaine의 첫 질문은 그 고양이가 길 잃은 동물인지 아닌지였는데, 보호소는 길 잃은 동물은 받아들일 의무가 있었지만 주인이 있는 반려동물은 거절할 수 있었기 때문이다. 여성은 자기 고양이라고 하면서 자신이 이사를 가는데 데려갈 수 없다고 설명했다 &mdash; 흔한 핑계였다. 보호소가 그런 경우 가끔 반려동물을 받아 주기도 했지만, 이미 정원 50마리의 거의 두 배인 90마리가 넘는 고양이를 수용하고 있어서 Elaine은 정중히 거절해야 했다. Elaine이 빈 공간이 없다고 차분히 설명하자, 여성은 눈에 띄게 화를 내며 말했다. &ldquo;이 고양이를 안 받으면, 난 그냥 어딘가에 풀어 버릴 수밖에 없어요.&rdquo; 그런 말이 안타깝게도 드문 일은 아니었지만, 그것은 늘 Elaine을 괴롭혔다. 그래도 그녀는 전문가다운 태도를 유지하며 다른 보호소들의 연락처를 알려 주고 도우려 애썼다. 여성은 그 대안들이 너무 멀다고 불평하며 자신에게는 다른 선택지가 없다고 거듭 말했다. 그러자 Elaine은 보호소가 고양이를 옮겨 줄 자원봉사자를 찾아볼 수도 있다고 제안했다. 이에 여성은 Elaine에게 좌절감을 드러내며 고양이 케이지를 그녀 앞에 놓고는 언성을 높이고 보호소를 떠나 버렸다. Elaine은 더 이상 감정을 억누를 수 없었다. 그녀는 고양이를 케이지에 살며시 넣어 뒤쪽 격리 구역으로 데려갔다. 그러고는 뒷방으로 가서 부재중인 매니저에게 전화했고, 매니저는 그녀에게 모두 털어놓으라고 격려했다. Elaine은 무슨 일이 있었는지 이야기하며 매니저가 들어 주는 동안 감정을 쏟아 냈다. 그 후 그녀는 한결 나아졌다고 느꼈고, 비난을 두려워하지 않고 이야기할 수 있는 사람이 있다는 것에 안도했다. 그때 이후로 매니저는 직원들에게, 직장에서 억눌린 감정을 풀어내야 할 때면 자신에게 오라고 격려해 왔다 &mdash; 그리고 그녀는 귀를 기울여 준다.</div>
+  </div>
+
+  <!-- 주제와 요지 -->
+  <div id="p2-c5" class="tab-content">
+    <div class="sec-title">⑤ 주제와 요지</div>
+    <div class="tm-card"><span class="lab">TOPIC 주제</span><p>동물보호소에서 힘든 상황을 겪은 Elaine이 감정을 털어놓는 법을 배우게 된 이야기</p></div>
+    <div class="tm-card"><span class="lab">MAIN IDEA 요지</span><p>보호소 책임을 맡은 Elaine은 고양이를 거절해야 하는 힘든 상황에서 화난 방문객에게 시달린 뒤 매니저에게 참았던 감정을 털어놓고 후련함을 느꼈으며, 이를 계기로 직장에서 감정을 안전하게 표출하는 것의 중요성이 드러난다.</p></div>
+    <div class="tm-card"><span class="lab">STRUCTURE 이야기 흐름</span>
+      <div class="flow">
+        <div class="step"><b>발단 [A]</b> &middot; Elaine이 2주간 보호소 책임을 맡고, 동물을 돌려보내야 하는 상황까지 잘 알고 침착히 대처</div>
+        <div class="step"><b>전개 [D]</b> &middot; 부재 첫날, 정원을 크게 초과한 상태라 고양이를 맡기려는 여성을 정중히 거절해야 함</div>
+        <div class="step"><b>위기 [C]</b> &middot; 여성이 화를 내며 고양이를 두고 떠나 Elaine을 힘들게 함</div>
+        <div class="step"><b>결말 [B]</b> &middot; Elaine이 매니저에게 감정을 털어놓고 후련해지며, 감정 표출의 중요성이 드러남</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 배경지식 -->
+  <div id="p2-c6" class="tab-content">
+    <div class="sec-title">⑥ 지문의 배경지식</div>
+    <div class="bg-card"><b>동물보호소(animal shelter)의 현실</b> &mdash; 보호소는 수용 정원이 한정되어 있어 과밀 상태가 되면 동물을 더 받지 못하거나 어려운 결정을 내려야 한다. 직원들은 잦은 윤리적 &middot; 정서적 부담에 노출된다.</div>
+    <div class="bg-card"><b>길 잃은 동물과 주인 있는 동물</b> &mdash; 많은 보호소가 길 잃은(stray) 동물은 의무적으로 받아들이되, 주인이 직접 맡기는(owned) 동물은 상황에 따라 거절할 수 있다. 글 속 Elaine이 먼저 그 여부를 물은 이유이다.</div>
+    <div class="bg-card"><b>감정 노동과 소진(burnout)</b> &mdash; 사람과 동물을 돕는 직종은 감정을 억눌러야 하는 경우가 많아 번아웃 위험이 크다. 억눌린 감정을 안전하게 표출할 통로를 갖는 것이 회복에 중요하다.</div>
+    <div class="bg-card"><b>심리적 안전감(psychological safety)</b> &mdash; 비난을 두려워하지 않고 감정을 나눌 수 있는 환경은 구성원의 회복력과 팀워크를 높인다. 결말에서 매니저가 만든 &lsquo;들어 주는&rsquo; 문화가 바로 그 예이다.</div>
+  </div>
+
+  <!-- 변형문제 -->
+  <div id="p2-c7" class="tab-content">
+    <div class="sec-title">⑦ 변형문제 (인터랙티브)</div>
+
+    <div class="quiz-q" id="p2q1" data-answer="4">
+      <span class="qtype">글의 순서</span>
+      <div class="qtext">1. 주어진 글 (A) 다음에 이어질 순서로 가장 적절한 것은?</div>
+      <div class="passage-quote"><b>[A]</b> 매니저가 2주간 자리를 비워 Elaine이 보호소 책임을 맡는다. 그녀는 동물을 돌려보내야 하는 상황까지 잘 알고 침착히 대처해 왔다.<br><b>(B)</b> 더 참지 못한 Elaine은 매니저에게 전화해 감정을 털어놓고 한결 나아진다. 이후 매니저는 직원들에게 감정을 표출하라고 격려한다.<br><b>(C)</b> Elaine이 자리가 없다고 설명하자 여성은 화를 내며 위협하고, 결국 고양이를 두고 언성을 높이며 떠난다.<br><b>(D)</b> 부재 첫날, 한 여성이 고양이를 맡기러 오지만 보호소가 정원의 두 배로 차 있어 Elaine은 정중히 거절한다.</div>
+      <div class="opt" onclick="pick(this,'p2q1',0)"><span class="ci">①</span>(B) - (C) - (D)</div>
+      <div class="opt" onclick="pick(this,'p2q1',1)"><span class="ci">②</span>(C) - (B) - (D)</div>
+      <div class="opt" onclick="pick(this,'p2q1',2)"><span class="ci">③</span>(C) - (D) - (B)</div>
+      <div class="opt" onclick="pick(this,'p2q1',3)"><span class="ci">④</span>(D) - (B) - (C)</div>
+      <div class="opt" onclick="pick(this,'p2q1',4)"><span class="ci">⑤</span>(D) - (C) - (B)</div>
+      <div class="explain" id="p2q1-exp">책임 맡음(A) &rarr; 첫날 고양이 거절(D) &rarr; 거절에 항의하다 떠나는 여성(C) &rarr; 감정을 털어놓는 결말(B). 정답 ⑤.</div>
+      <button class="reset-btn" onclick="resetQuiz('p2q1')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q2" data-answer="1">
+      <span class="qtype">지칭 추론</span>
+      <div class="qtext">2. 밑줄 친 부분이 가리키는 대상이 나머지 넷과 <u>다른</u> 것은?</div>
+      <div class="passage-quote"><u>(a) she</u> was familiar with the challenges ~ The woman explained she couldn&rsquo;t take it with <u>(b) her</u> ~ Still, <u>(c) she</u> maintained professionalism ~ Elaine released <u>(d) her</u> emotions ~ <u>(e) She</u> felt much better afterward.</div>
+      <div class="opt" onclick="pick(this,'p2q2',0)"><span class="ci">①</span>(a) she</div>
+      <div class="opt" onclick="pick(this,'p2q2',1)"><span class="ci">②</span>(b) her</div>
+      <div class="opt" onclick="pick(this,'p2q2',2)"><span class="ci">③</span>(c) she</div>
+      <div class="opt" onclick="pick(this,'p2q2',3)"><span class="ci">④</span>(d) her</div>
+      <div class="opt" onclick="pick(this,'p2q2',4)"><span class="ci">⑤</span>(e) She</div>
+      <div class="explain" id="p2q2-exp">(a)(c)(d)(e)는 모두 Elaine을 가리키지만, (b) her는 고양이를 데려갈 수 없다던 그 여성을 가리킨다. 정답 ②.</div>
+      <button class="reset-btn" onclick="resetQuiz('p2q2')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q3" data-answer="2">
+      <span class="qtype">내용 불일치</span>
+      <div class="qtext">3. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+      <div class="opt" onclick="pick(this,'p2q3',0)"><span class="ci">①</span>Elaine은 매니저가 2주간 자리를 비운 동안 보호소를 책임졌다.</div>
+      <div class="opt" onclick="pick(this,'p2q3',1)"><span class="ci">②</span>보호소는 길 잃은 동물은 받아야 했지만 주인 있는 동물은 거절할 수 있었다.</div>
+      <div class="opt" onclick="pick(this,'p2q3',2)"><span class="ci">③</span>보호소는 정원 50마리에 못 미치는 수의 고양이만 수용하고 있었다.</div>
+      <div class="opt" onclick="pick(this,'p2q3',3)"><span class="ci">④</span>화가 난 여성은 고양이 케이지를 두고 언성을 높이며 떠났다.</div>
+      <div class="opt" onclick="pick(this,'p2q3',4)"><span class="ci">⑤</span>Elaine은 매니저에게 감정을 털어놓은 뒤 한결 나아졌다고 느꼈다.</div>
+      <div class="explain" id="p2q3-exp">보호소는 정원 50마리의 거의 두 배인 90마리 넘게 수용 중이었으므로 ③은 불일치. 정답 ③.</div>
+      <button class="reset-btn" onclick="resetQuiz('p2q3')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q4" data-answer="0">
+      <span class="qtype">요지 추론</span>
+      <div class="qtext">4. 윗글이 시사하는 바로 가장 적절한 것은?</div>
+      <div class="opt" onclick="pick(this,'p2q4',0)"><span class="ci">①</span>직장에서 억눌린 감정은 신뢰할 수 있는 사람에게 털어놓는 것이 도움이 된다.</div>
+      <div class="opt" onclick="pick(this,'p2q4',1)"><span class="ci">②</span>동물보호소는 어떤 경우에도 모든 동물을 받아들여야 한다.</div>
+      <div class="opt" onclick="pick(this,'p2q4',2)"><span class="ci">③</span>책임자는 방문객의 요구를 언제나 들어주어야 한다.</div>
+      <div class="opt" onclick="pick(this,'p2q4',3)"><span class="ci">④</span>감정을 드러내는 것은 전문가답지 못한 태도이다.</div>
+      <div class="opt" onclick="pick(this,'p2q4',4)"><span class="ci">⑤</span>경험이 많아지면 감정 노동의 부담은 저절로 사라진다.</div>
+      <div class="explain" id="p2q4-exp">Elaine이 매니저에게 감정을 털어놓고 나아졌고, 매니저가 그런 표출을 격려하게 된 결말에서 ①이 핵심 메시지임을 알 수 있다. 정답 ①.</div>
+      <button class="reset-btn" onclick="resetQuiz('p2q4')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q5" data-answer="4">
+      <span class="qtype">어법 오류</span>
+      <div class="qtext">5. 밑줄 친 부분 중, 어법상 틀린 것은?</div>
+      <div class="passage-quote">Since she had taken on this responsibility before, she <u>① was</u> familiar with the challenges. The shelter was <u>② obligated</u> to take in strays. It was already <u>③ housing</u> over ninety cats. The woman, <u>④ showing</u> her frustration, placed the kennel down. The manager has encouraged staff <u>⑤ come</u> to her.</div>
+      <div class="opt" onclick="pick(this,'p2q5',0)"><span class="ci">①</span>was</div>
+      <div class="opt" onclick="pick(this,'p2q5',1)"><span class="ci">②</span>obligated</div>
+      <div class="opt" onclick="pick(this,'p2q5',2)"><span class="ci">③</span>housing</div>
+      <div class="opt" onclick="pick(this,'p2q5',3)"><span class="ci">④</span>showing</div>
+      <div class="opt" onclick="pick(this,'p2q5',4)"><span class="ci">⑤</span>come</div>
+      <div class="explain" id="p2q5-exp">encourage는 목적격보어로 to부정사를 취하므로 come이 아니라 to come이 되어야 한다. 정답 ⑤. (① be familiar with, ② be obligated to, ③ was housing 진행형, ④ 분사구문 showing 모두 올바름)</div>
+      <button class="reset-btn" onclick="resetQuiz('p2q5')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 1 &middot; 빈칸 요약</span>
+      <div class="qtext">윗글의 내용을 요약한 다음 문장의 빈칸 (A), (B)를 완성하시오.</div>
+      <div class="cond">조건: 각 빈칸에 본문에 나온 단어를 활용하여 한 단어로 쓸 것.</div>
+      <div class="summ">After being forced to (A) <u>__________</u> a cat because the shelter was over capacity and then facing an angry visitor, Elaine called the manager and (B) <u>__________</u> her bottled-up emotions, feeling much better afterward.</div>
+      <textarea placeholder="(A) / (B) 답을 적어 보세요"></textarea>
+      <button class="ans-btn" onclick="toggleAns('p2e1')">모범답안 보기</button>
+      <div class="model-ans" id="p2e1"><span class="ml">모범답안</span>(A) refuse &nbsp;(B) released (또는 let out)<br>&rarr; 보호소가 정원을 초과해 고양이를 거절(refuse)해야 했고, 화난 방문객을 겪은 뒤 Elaine은 매니저에게 감정을 분출했다(released).</div>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 2 &middot; 영작</span>
+      <div class="qtext">화가 난 여성을 상대한 뒤 Elaine의 기분이 나아진 이유를 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 20단어 내외.</div>
+      <textarea placeholder="Write your answer in English..."></textarea>
+      <button class="ans-btn" onclick="toggleAns('p2e2')">모범답안 보기</button>
+      <div class="model-ans" id="p2e2"><span class="ml">모범답안</span>She felt better because she called the manager and released her bottled-up emotions to someone who listened without judging her.</div>
+    </div>
+  </div>
+</section>
+
+<section id="p3" class="passage">
+  <div class="p-head">
+    <div class="pid">20-2</div>
+    <h2>냄새값에 동전 소리로 답하다</h2>
+    <div class="ko">Smelling Is as Good as Eating: A Boy&rsquo;s Clever Reply</div>
+  </div>
+  <div class="tabs">
+    <button id="p3-tb1" class="on" onclick="showTab('p3',1)">① 전문</button>
+    <button id="p3-tb2" onclick="showTab('p3',2)">② 문장분석</button>
+    <button id="p3-tb3" onclick="showTab('p3',3)">③ 핵심단어 표현</button>
+    <button id="p3-tb4" onclick="showTab('p3',4)">④ 전문해석</button>
+    <button id="p3-tb5" onclick="showTab('p3',5)">⑤ 주제와 요지</button>
+    <button id="p3-tb6" onclick="showTab('p3',6)">⑥ 배경지식</button>
+    <button id="p3-tb7" onclick="showTab('p3',7)">⑦ 변형문제</button>
+  </div>
+
+  <!-- 전문 -->
+  <div id="p3-c1" class="tab-content on">
+    <div class="sec-title">① 전문 (Full Text)</div>
+    <div class="fix-note">글의 순서: (A) &rarr; (C) &rarr; (D) &rarr; (B) &nbsp;|&nbsp; 냄새 맡고 떠나려다 붙잡힘(A) &rarr; 노점상의 부당한 요구(C) &rarr; 동전을 짤랑이며 응수(D) &rarr; 반전의 결론(B). 아래는 올바른 순서로 이어 붙인 완성 지문입니다.</div>
+    <div class="full-box">
+      <span class="para">(A)</span><span class="snum">①</span>One evening, little William was on his way home from his friend&rsquo;s. <span class="snum">②</span>He was passing through the market. <span class="snum">③</span>On his way, he came across the beautiful aroma of some meatballs sold by an elderly vendor just across the road. <span class="snum">④</span>The smell was so pleasant that little William had to stop by the stand to purchase some meatballs. <span class="snum">⑤</span>However, the meatballs didn&rsquo;t have a listed price, so he decided to head directly home. <span class="snum">⑥</span>Just as little William turned to leave, a firm voice stopped him.
+      <span class="para">(C)</span><span class="snum">⑦</span>It was the elderly vendor. <span class="snum">⑧</span>&ldquo;Wait! You can&rsquo;t just leave. Before you go, you have to pay,&rdquo; he said. <span class="snum">⑨</span>Little William was surprised at the statement made by the elderly vendor. <span class="snum">⑩</span>He asked him, &ldquo;Payment for what, Sir? I didn&rsquo;t purchase any meatballs.&rdquo; <span class="snum">⑪</span>The vendor insisted that although little William did not purchase any meatballs, he enjoyed the pleasant smell of his meatballs for quite a long time. <span class="snum">⑫</span>He truly believed that little William had to pay for it because smelling was as good as eating.
+      <span class="para">(D)</span><span class="snum">⑬</span>Little William was upset about this. <span class="snum">⑭</span>He didn&rsquo;t know how merely smelling the meatballs meant that he had to pay for them. <span class="snum">⑮</span>After observing the man for a short while, little William dipped his hands in his pocket and jingled a few coins. <span class="snum">⑯</span>The elderly vendor was excited to hear the coin sound. <span class="snum">⑰</span>He said, &ldquo;Now hurry up, boy. Pay the money fast.&rdquo; <span class="snum">⑱</span>Little William replied, &ldquo;I have already paid the money, Sir. You didn&rsquo;t understand?&rdquo;
+      <span class="para">(B)</span><span class="snum">⑲</span>The shopkeeper angrily shouted, &ldquo;When did you pay the money? You reached into your pocket but came out empty-handed!&rdquo; <span class="snum">⑳</span>Little William made it clear that he had just paid, reminding the shopkeeper that he had heard the jingle of the coins from his pocket. <span class="snum">㉑</span>He added that if smelling is as good as eating, then hearing the sound of the coins should also be as good as receiving them. <span class="snum">㉒</span>He smiled proudly and walked home from there, leaving the man completely surprised.
+    </div>
+  </div>
+
+  <!-- 문장분석 -->
+  <div id="p3-c2" class="tab-content">
+    <div class="sec-title">② 문장분석 (전 22문장 · 순서 A→C→D→B)</div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">①</span>One evening, little William was on his way home from his friend&rsquo;s.</div>
+      <div class="literal">One evening, <span class="sl">/</span> little William was <span class="sl">/</span> on his way home <span class="sl">/</span> from his friend&rsquo;s.</div>
+      <div class="trans">어느 날 저녁, / 어린 William은 있었다 / 집에 가는 길에 / 친구 집에서부터.</div>
+      <div class="gram"><div class="g1">◆ on one&rsquo;s way home</div><div class="g2">▶ <b>on his way home</b></div><div class="g3">★ '집에 가는 길에'; home은 부사라 to 불필요</div></div>
+      <div class="gram"><div class="g1">◆ 소유격 + 명사 생략 (friend&rsquo;s)</div><div class="g2">▶ from his <b>friend&rsquo;s</b> (house)</div><div class="g3">★ friend&rsquo;s 뒤 house 생략; '친구 집'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">②</span>He was passing through the market.</div>
+      <div class="literal">He was passing through <span class="sl">/</span> the market.</div>
+      <div class="trans">그는 지나가고 있었다 / 시장을.</div>
+      <div class="gram"><div class="g1">◆ 과거진행 (was -ing)</div><div class="g2">▶ He <b>was passing</b> through the market</div><div class="g3">★ 과거 어느 시점에 진행 중이던 동작</div></div>
+      <div class="gram"><div class="g1">◆ 구동사 pass through</div><div class="g2">▶ pass <b>through</b> the market</div><div class="g3">★ '~을 통과하여 지나가다'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">③</span>On his way, he came across the beautiful aroma of some meatballs sold by an elderly vendor just across the road.</div>
+      <div class="literal">On his way, <span class="sl">/</span> he came across <span class="sl">/</span> the beautiful aroma of some meatballs <span class="sl">/</span> sold by an elderly vendor <span class="sl">/</span> just across the road.</div>
+      <div class="trans">가는 길에, / 그는 우연히 마주쳤다 / 미트볼의 좋은 향을 / 한 나이 든 노점상이 파는 / 바로 길 건너편에서.</div>
+      <div class="gram"><div class="g1">◆ 구동사 come across</div><div class="g2">▶ he <b>came across</b> the beautiful aroma</div><div class="g3">★ '우연히 마주치다/맞닥뜨리다'</div></div>
+      <div class="gram"><div class="g1">◆ 과거분사구 후치수식 (sold)</div><div class="g2">▶ meatballs <b>sold</b> by an elderly vendor</div><div class="g3">★ sold가 meatballs 수식 (which were sold의 축약)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">④</span>The smell was so pleasant that little William had to stop by the stand to purchase some meatballs.</div>
+      <div class="literal">The smell was so pleasant <span class="sl">/</span> that little William had to stop by the stand <span class="sl">/</span> to purchase some meatballs.</div>
+      <div class="trans">그 냄새가 너무 좋아서 / 어린 William은 좌판에 들러야 했다 / 미트볼을 좀 사려고.</div>
+      <div class="gram"><div class="g1">◆ so + 형용사 + that (결과)</div><div class="g2">▶ <b>so</b> pleasant <b>that</b> ~ had to stop by</div><div class="g3">★ '너무 ~해서 …하다'; stop by(잠깐 들르다)</div></div>
+      <div class="gram"><div class="g1">◆ 목적의 to부정사</div><div class="g2">▶ stop by the stand <b>to purchase</b> some meatballs</div><div class="g3">★ '~을 사려고'; purchase = buy</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑤</span>However, the meatballs didn&rsquo;t have a listed price, so he decided to head directly home.</div>
+      <div class="literal">However, <span class="sl">/</span> the meatballs didn&rsquo;t have a listed price, <span class="sl">/</span> so he decided <span class="sl">/</span> to head directly home.</div>
+      <div class="trans">그러나, / 그 미트볼에는 표시된 가격이 없었다, / 그래서 그는 결심했다 / 곧장 집으로 향하기로.</div>
+      <div class="gram"><div class="g1">◆ 결과 접속사 so</div><div class="g2">▶ ~ no listed price, <b>so</b> he decided ~</div><div class="g3">★ 앞 사실의 결과로 이어짐</div></div>
+      <div class="gram"><div class="g1">◆ decide to + 동사원형</div><div class="g2">▶ decided <b>to head</b> directly home</div><div class="g3">★ '~하기로 결심하다'; head(향하다) + home(부사)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑥</span>Just as little William turned to leave, a firm voice stopped him.</div>
+      <div class="literal">Just as little William turned to leave, <span class="sl">/</span> a firm voice stopped him.</div>
+      <div class="trans">어린 William이 떠나려고 돌아서는 바로 그때, / 단호한 목소리가 그를 멈춰 세웠다.</div>
+      <div class="gram"><div class="g1">◆ 접속사 as (~할 때) + just 강조</div><div class="g2">▶ <b>Just as</b> William turned to leave</div><div class="g3">★ '바로 ~하는 순간에'; 장면 전환의 신호</div></div>
+      <div class="gram"><div class="g1">◆ turn to + 동사원형</div><div class="g2">▶ turned <b>to leave</b></div><div class="g3">★ '떠나려고 돌아서다'; 무생물주어(voice)가 stopped</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑦</span>It was the elderly vendor.</div>
+      <div class="literal">It was <span class="sl">/</span> the elderly vendor.</div>
+      <div class="trans">그것은 ~였다 / 그 나이 든 노점상이었다.</div>
+      <div class="gram"><div class="g1">◆ 지시대명사 It (앞 문장 voice를 가리킴)</div><div class="g2">▶ <b>It</b> was the elderly vendor</div><div class="g3">★ It = the firm voice; (A)와 (C)를 잇는 핵심 연결 고리</div></div>
+      <div class="gram"><div class="g1">◆ be동사 + 명사 보어</div><div class="g2">▶ was <b>the elderly vendor</b></div><div class="g3">★ 목소리의 정체를 밝히는 짧은 단정문</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑧</span>&ldquo;Wait! You can&rsquo;t just leave. Before you go, you have to pay,&rdquo; he said.</div>
+      <div class="literal">&ldquo;Wait! <span class="sl">/</span> You can&rsquo;t just leave. <span class="sl">/</span> Before you go, <span class="sl">/</span> you have to pay,&rdquo; <span class="sl">/</span> he said.</div>
+      <div class="trans">&ldquo;기다려요! / 그냥 갈 수는 없어요. / 가기 전에, / 값을 내야 해요&rdquo; / 라고 그가 말했다.</div>
+      <div class="gram"><div class="g1">◆ 시간 접속사 before</div><div class="g2">▶ <b>Before</b> you go, you have to pay</div><div class="g3">★ '~하기 전에'; before절은 부사절</div></div>
+      <div class="gram"><div class="g1">◆ have to + 동사원형 (의무)</div><div class="g2">▶ you <b>have to pay</b></div><div class="g3">★ '~해야 한다'; 노점상의 요구</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑨</span>Little William was surprised at the statement made by the elderly vendor.</div>
+      <div class="literal">Little William was surprised at <span class="sl">/</span> the statement <span class="sl">/</span> made by the elderly vendor.</div>
+      <div class="trans">어린 William은 놀랐다 / 그 말에 / 나이 든 노점상이 한.</div>
+      <div class="gram"><div class="g1">◆ be surprised at</div><div class="g2">▶ was <b>surprised at</b> the statement</div><div class="g3">★ 감정형용사 + at; '~에 놀라다'</div></div>
+      <div class="gram"><div class="g1">◆ 과거분사구 후치수식 (made)</div><div class="g2">▶ the statement <b>made</b> by the elderly vendor</div><div class="g3">★ made가 statement 수식; '노점상이 한 말'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑩</span>He asked him, &ldquo;Payment for what, Sir? I didn&rsquo;t purchase any meatballs.&rdquo;</div>
+      <div class="literal">He asked him, <span class="sl">/</span> &ldquo;Payment for what, Sir? <span class="sl">/</span> I didn&rsquo;t purchase any meatballs.&rdquo;</div>
+      <div class="trans">그는 그에게 물었다, / &ldquo;무엇에 대한 값인가요, 선생님? / 저는 미트볼을 하나도 사지 않았어요.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ ask + 간접목적어 + 직접(인용)</div><div class="g2">▶ He <b>asked him</b>, &ldquo;Payment for what?&rdquo;</div><div class="g3">★ He=William, him=노점상; 4형식 ask</div></div>
+      <div class="gram"><div class="g1">◆ 부정문 + any</div><div class="g2">▶ I <b>didn&rsquo;t purchase any</b> meatballs</div><div class="g3">★ 부정문에서 any; '하나도 ~않다'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑪</span>The vendor insisted that although little William did not purchase any meatballs, he enjoyed the pleasant smell of his meatballs for quite a long time.</div>
+      <div class="literal">The vendor insisted that <span class="sl">/</span> although little William did not purchase any meatballs, <span class="sl">/</span> he enjoyed the pleasant smell of his meatballs <span class="sl">/</span> for quite a long time.</div>
+      <div class="trans">노점상은 ~라고 주장했다 / 비록 어린 William이 미트볼을 사지 않았더라도, / 그가 그의 미트볼의 좋은 냄새를 즐겼다고 / 꽤 오랫동안.</div>
+      <div class="gram"><div class="g1">◆ insist that 명사절</div><div class="g2">▶ The vendor <b>insisted that</b> ~</div><div class="g3">★ '~라고 주장하다'; 주장의 근거를 that절로</div></div>
+      <div class="gram"><div class="g1">◆ 양보 접속사 although</div><div class="g2">▶ <b>although</b> William did not purchase ~, he enjoyed the smell</div><div class="g3">★ '비록 ~지만'; 안 샀지만 냄새는 즐겼다는 대조</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑫</span>He truly believed that little William had to pay for it because smelling was as good as eating.</div>
+      <div class="literal">He truly believed that <span class="sl">/</span> little William had to pay for it <span class="sl">/</span> because smelling was <span class="sl">/</span> as good as eating.</div>
+      <div class="trans">그는 진심으로 믿었다 / 어린 William이 그것에 값을 치러야 한다고 / 왜냐하면 냄새 맡는 것이 / 먹는 것이나 다름없으므로.</div>
+      <div class="gram"><div class="g1">◆ 원급 비교 as ~ as (동등)</div><div class="g2">▶ smelling was <b>as good as</b> eating</div><div class="g3">★ 'A는 B나 다름없다'; 이 비유가 글의 핵심</div></div>
+      <div class="gram"><div class="g1">◆ 동명사 주어</div><div class="g2">▶ <b>smelling</b> was as good as <b>eating</b></div><div class="g3">★ smelling/eating(동명사)이 비교의 두 축</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑬</span>Little William was upset about this.</div>
+      <div class="literal">Little William was upset <span class="sl">/</span> about this.</div>
+      <div class="trans">어린 William은 속상했다 / 이것에 대해.</div>
+      <div class="gram"><div class="g1">◆ 지시어 this (앞 요구를 가리킴)</div><div class="g2">▶ upset about <b>this</b></div><div class="g3">★ this = 냄새값을 내라는 요구; (C)와 (D)를 잇는 연결 고리</div></div>
+      <div class="gram"><div class="g1">◆ be upset about</div><div class="g2">▶ was <b>upset about</b> this</div><div class="g3">★ '~에 대해 속상해하다'</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑭</span>He didn&rsquo;t know how merely smelling the meatballs meant that he had to pay for them.</div>
+      <div class="literal">He didn&rsquo;t know <span class="sl">/</span> how merely smelling the meatballs <span class="sl">/</span> meant that <span class="sl">/</span> he had to pay for them.</div>
+      <div class="trans">그는 알 수 없었다 / 어째서 단지 미트볼 냄새를 맡은 것이 / ~을 의미하는지 / 자신이 그것에 값을 치러야 함을.</div>
+      <div class="gram"><div class="g1">◆ 간접의문문 (how + S + V)</div><div class="g2">▶ didn&rsquo;t know <b>how</b> merely smelling ~ meant ~</div><div class="g3">★ know의 목적어인 의문사절; '어떻게 ~인지'</div></div>
+      <div class="gram"><div class="g1">◆ 동명사 주어 + 부사 merely</div><div class="g2">▶ <b>merely smelling</b> the meatballs meant ~</div><div class="g3">★ 동명사구 주어; merely(단지) 강조</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑮</span>After observing the man for a short while, little William dipped his hands in his pocket and jingled a few coins.</div>
+      <div class="literal">After observing the man for a short while, <span class="sl">/</span> little William dipped his hands in his pocket <span class="sl">/</span> and jingled a few coins.</div>
+      <div class="trans">잠시 그 남자를 지켜본 후, / 어린 William은 주머니에 손을 넣고 / 동전 몇 개를 짤랑거렸다.</div>
+      <div class="gram"><div class="g1">◆ 전치사 After + 동명사</div><div class="g2">▶ <b>After observing</b> the man</div><div class="g3">★ '~한 후에'; after 뒤 동명사</div></div>
+      <div class="gram"><div class="g1">◆ 동사구 병렬 (and)</div><div class="g2">▶ <b>dipped</b> his hands ~ and <b>jingled</b> a few coins</div><div class="g3">★ 과거동사 두 개가 and로 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑯</span>The elderly vendor was excited to hear the coin sound.</div>
+      <div class="literal">The elderly vendor was excited <span class="sl">/</span> to hear the coin sound.</div>
+      <div class="trans">나이 든 노점상은 신이 났다 / 동전 소리를 듣고서.</div>
+      <div class="gram"><div class="g1">◆ 감정형용사 + to부정사 (원인)</div><div class="g2">▶ was excited <b>to hear</b> the coin sound</div><div class="g3">★ '~을 듣고 신이 나다'; 감정의 원인을 to부정사로</div></div>
+      <div class="gram"><div class="g1">◆ be excited (수동형 감정표현)</div><div class="g2">▶ <b>was excited</b></div><div class="g3">★ 사람이 주어일 때 -ed형 감정형용사 사용</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑰</span>He said, &ldquo;Now hurry up, boy. Pay the money fast.&rdquo;</div>
+      <div class="literal">He said, <span class="sl">/</span> &ldquo;Now hurry up, boy. <span class="sl">/</span> Pay the money fast.&rdquo;</div>
+      <div class="trans">그가 말했다, / &ldquo;자 어서, 얘야. / 돈을 빨리 내거라.&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 명령문 (동사원형으로 시작)</div><div class="g2">▶ <b>Hurry up</b> ~ <b>Pay</b> the money fast</div><div class="g3">★ 명령문; hurry up(서두르다)</div></div>
+      <div class="gram"><div class="g1">◆ 부사 fast</div><div class="g2">▶ Pay the money <b>fast</b></div><div class="g3">★ fast는 형용사와 부사 형태가 동일</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑱</span>Little William replied, &ldquo;I have already paid the money, Sir. You didn&rsquo;t understand?&rdquo;</div>
+      <div class="literal">Little William replied, <span class="sl">/</span> &ldquo;I have already paid the money, Sir. <span class="sl">/</span> You didn&rsquo;t understand?&rdquo;</div>
+      <div class="trans">어린 William이 답했다, / &ldquo;저는 이미 돈을 냈는데요, 선생님. / 이해 못 하셨어요?&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 현재완료 (already)</div><div class="g2">▶ I <b>have already paid</b> the money</div><div class="g3">★ '이미 냈다'; 완료된 행위의 결과 강조</div></div>
+      <div class="gram"><div class="g1">◆ 평서문 형태의 의문 (억양 의문)</div><div class="g2">▶ You didn&rsquo;t understand<b>?</b></div><div class="g3">★ 형태는 평서문이나 끝을 올려 되묻는 의문</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑲</span>The shopkeeper angrily shouted, &ldquo;When did you pay the money? You reached into your pocket but came out empty-handed!&rdquo;</div>
+      <div class="literal">The shopkeeper angrily shouted, <span class="sl">/</span> &ldquo;When did you pay the money? <span class="sl">/</span> You reached into your pocket <span class="sl">/</span> but came out empty-handed!&rdquo;</div>
+      <div class="trans">가게 주인은 화내며 소리쳤다, / &ldquo;언제 돈을 냈다는 거냐? / 주머니에 손을 넣고는 / 빈손으로 나왔잖아!&rdquo;</div>
+      <div class="gram"><div class="g1">◆ 의문사 의문문 (과거 do)</div><div class="g2">▶ <b>When did</b> you pay the money?</div><div class="g3">★ 의문사 When + did + 주어 + 동사원형</div></div>
+      <div class="gram"><div class="g1">◆ 형용사 empty-handed (보어)</div><div class="g2">▶ came out <b>empty-handed</b></div><div class="g3">★ '빈손으로 나오다'; 상태를 나타내는 보어</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑳</span>Little William made it clear that he had just paid, reminding the shopkeeper that he had heard the jingle of the coins from his pocket.</div>
+      <div class="literal">Little William made it clear that <span class="sl">/</span> he had just paid, <span class="sl">/</span> reminding the shopkeeper that <span class="sl">/</span> he had heard the jingle of the coins <span class="sl">/</span> from his pocket.</div>
+      <div class="trans">어린 William은 분명히 했다 / 자신이 방금 냈다고, / 가게 주인에게 상기시키면서 / 그가 동전이 짤랑이는 소리를 들었음을 / 그의 주머니에서.</div>
+      <div class="gram"><div class="g1">◆ make + it(가목적어) + clear + that절(진목적어)</div><div class="g2">▶ made <b>it clear that</b> he had just paid</div><div class="g3">★ 5형식; it은 가목적어, that절이 진목적어</div></div>
+      <div class="gram"><div class="g1">◆ 분사구문 reminding + 과거완료</div><div class="g2">▶ <b>reminding</b> the shopkeeper that he <b>had heard</b> ~</div><div class="g3">★ 부대상황 분사구문; 과거완료(들었던)로 시제 차이 표시</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉑</span>He added that if smelling is as good as eating, then hearing the sound of the coins should also be as good as receiving them.</div>
+      <div class="literal">He added that <span class="sl">/</span> if smelling is as good as eating, <span class="sl">/</span> then hearing the sound of the coins <span class="sl">/</span> should also be as good as <span class="sl">/</span> receiving them.</div>
+      <div class="trans">그는 덧붙였다 / 만약 냄새 맡는 것이 먹는 것이나 다름없다면, / 그렇다면 동전 소리를 듣는 것도 / 또한 ~나 다름없어야 한다고 / 그것들을 받는 것.</div>
+      <div class="gram"><div class="g1">◆ 조건절 if + 주절 then</div><div class="g2">▶ <b>if</b> smelling is as good as eating, <b>then</b> hearing ~ should be ~</div><div class="g3">★ 노점상의 논리를 그대로 받아치는 평행 구조</div></div>
+      <div class="gram"><div class="g1">◆ 원급 비교 병렬 (as good as -ing)</div><div class="g2">▶ as good as eating ~ as good as <b>receiving</b> them</div><div class="g3">★ 두 비유가 대칭; receiving(동명사)으로 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉒</span>He smiled proudly and walked home from there, leaving the man completely surprised.</div>
+      <div class="literal">He smiled proudly <span class="sl">/</span> and walked home from there, <span class="sl">/</span> leaving the man completely surprised.</div>
+      <div class="trans">그는 자랑스럽게 미소 지었고 / 거기서 집으로 걸어갔다, / 그 남자를 완전히 놀란 채로 남겨 둔 채.</div>
+      <div class="gram"><div class="g1">◆ 분사구문 (결과/부대상황)</div><div class="g2">▶ ~, <b>leaving</b> the man completely surprised</div><div class="g3">★ '그리고 ~를 …한 채로 남겨 두다'; leave + O + 보어</div></div>
+      <div class="gram"><div class="g1">◆ leave + 목적어 + 과거분사(보어)</div><div class="g2">▶ leaving the man <b>surprised</b></div><div class="g3">★ 'A를 …된 상태로 두다'; surprised(보어)</div></div>
+    </div>
+  </div>
+
+  <!-- 핵심단어 -->
+  <div id="p3-c3" class="tab-content">
+    <div class="sec-title">③ 핵심단어 및 표현</div>
+    <div class="word-row"><span class="w">aroma</span><span class="pos">n.</span><span class="mean">향, (좋은) 냄새</span><span class="deriv">파생어: <b>aromatic</b>(adj. 향기로운)</span></div>
+    <div class="word-row"><span class="w">vendor</span><span class="pos">n.</span><span class="mean">노점상, 판매자</span><span class="deriv">파생어: <b>vend</b>(v. 팔다)</span></div>
+    <div class="word-row"><span class="w">come across</span><span class="pos">구</span><span class="mean">우연히 마주치다</span><span class="deriv">유의어: <b>run into</b>, <b>encounter</b></span></div>
+    <div class="word-row"><span class="w">stand</span><span class="pos">n.</span><span class="mean">가판대, 좌판</span><span class="deriv">파생어: &mdash;</span></div>
+    <div class="word-row"><span class="w">listed price</span><span class="pos">구</span><span class="mean">표시된 가격</span><span class="deriv">파생어: <b>list</b>(v. 목록에 올리다)</span></div>
+    <div class="word-row"><span class="w">firm</span><span class="pos">adj.</span><span class="mean">단호한, 확고한</span><span class="deriv">파생어: <b>firmly</b>(adv. 단호히)</span></div>
+    <div class="word-row"><span class="w">statement</span><span class="pos">n.</span><span class="mean">말, 진술</span><span class="deriv">파생어: <b>state</b>(v. 진술하다)</span></div>
+    <div class="word-row"><span class="w">insist</span><span class="pos">v.</span><span class="mean">주장하다, 고집하다</span><span class="deriv">파생어: <b>insistence</b>(n.), <b>insistent</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">merely</span><span class="pos">adv.</span><span class="mean">단지, 그저</span><span class="deriv">파생어: <b>mere</b>(adj. 단순한)</span></div>
+    <div class="word-row"><span class="w">dip</span><span class="pos">v.</span><span class="mean">담그다, 살짝 넣다</span><span class="deriv">파생어: &mdash;</span></div>
+    <div class="word-row"><span class="w">jingle</span><span class="pos">v./n.</span><span class="mean">(동전 등이) 짤랑거리다; 짤랑 소리</span><span class="deriv">파생어: &mdash;</span></div>
+    <div class="word-row"><span class="w">empty-handed</span><span class="pos">adj.</span><span class="mean">빈손의</span><span class="deriv">파생어: <b>empty</b>(adj.), <b>hand</b>(n.)</span></div>
+    <div class="word-row"><span class="w">as good as</span><span class="pos">구</span><span class="mean">~나 다름없는, 거의 ~인</span><span class="deriv">관련: 원급 비교 표현</span></div>
+    <div class="word-row"><span class="w">proudly</span><span class="pos">adv.</span><span class="mean">자랑스럽게</span><span class="deriv">파생어: <b>proud</b>(adj.), <b>pride</b>(n.)</span></div>
+  </div>
+
+  <!-- 전문해석 -->
+  <div id="p3-c4" class="tab-content">
+    <div class="sec-title">④ 전문해석</div>
+    <div class="interp">어느 날 저녁, 어린 William은 친구 집에서 집으로 돌아가는 길이었다. 그는 시장을 지나가고 있었다. 가는 길에 그는 바로 길 건너편에서 한 나이 든 노점상이 파는 미트볼의 좋은 향을 우연히 맡게 되었다. 냄새가 너무 좋아서 어린 William은 미트볼을 좀 사려고 좌판에 들르지 않을 수 없었다. 그러나 미트볼에는 표시된 가격이 없어서, 그는 곧장 집으로 가기로 했다. 어린 William이 떠나려고 돌아서는 바로 그 순간, 단호한 목소리가 그를 멈춰 세웠다. 그것은 그 나이 든 노점상이었다. &ldquo;기다려요! 그냥 갈 수는 없어요. 가기 전에 값을 내야 합니다&rdquo;라고 그가 말했다. 어린 William은 노점상의 말에 놀랐다. 그는 노점상에게 물었다. &ldquo;무엇에 대한 값인가요, 선생님? 저는 미트볼을 하나도 사지 않았는데요.&rdquo; 노점상은 어린 William이 미트볼을 사지는 않았어도 자기 미트볼의 좋은 냄새를 꽤 오랫동안 즐겼다고 주장했다. 그는 냄새 맡는 것이 먹는 것이나 다름없으니 어린 William이 그 값을 치러야 한다고 진심으로 믿었다. 어린 William은 이 일에 속이 상했다. 그는 단지 미트볼 냄새를 맡은 것이 어째서 값을 치러야 한다는 뜻이 되는지 이해할 수 없었다. 잠시 그 남자를 지켜본 뒤, 어린 William은 주머니에 손을 넣어 동전 몇 개를 짤랑거렸다. 나이 든 노점상은 그 동전 소리를 듣고 신이 났다. 그는 말했다. &ldquo;자 어서, 얘야. 돈을 빨리 내거라.&rdquo; 어린 William이 답했다. &ldquo;저는 이미 돈을 냈는데요, 선생님. 이해 못 하셨어요?&rdquo; 가게 주인은 화를 내며 소리쳤다. &ldquo;언제 돈을 냈다는 거냐? 주머니에 손을 넣었다가 빈손으로 나왔잖아!&rdquo; 어린 William은 자신이 방금 값을 냈다는 점을 분명히 하면서, 주머니에서 동전이 짤랑이는 소리를 들려주었음을 가게 주인에게 상기시켰다. 그는 만약 냄새 맡는 것이 먹는 것이나 다름없다면, 동전 소리를 듣는 것 또한 그 돈을 받는 것이나 다름없어야 한다고 덧붙였다. 그는 자랑스럽게 미소 지으며 그 남자를 완전히 놀라게 한 채로 집을 향해 걸어갔다.</div>
+  </div>
+
+  <!-- 주제와 요지 -->
+  <div id="p3-c5" class="tab-content">
+    <div class="sec-title">⑤ 주제와 요지</div>
+    <div class="tm-card"><span class="lab">TOPIC 주제</span><p>냄새값을 요구한 노점상에게 동전 소리로 응수한 소년의 재치</p></div>
+    <div class="tm-card"><span class="lab">MAIN IDEA 요지</span><p>미트볼 냄새를 맡았다는 이유로 값을 요구한 노점상에게, 어린 William은 동전을 짤랑거려 그 소리를 들려주며 &lsquo;냄새 맡는 것이 먹는 것과 같다면 동전 소리를 듣는 것도 돈을 받는 것과 같다&rsquo;는 재치 있는 논리로 되받아쳤다.</p></div>
+    <div class="tm-card"><span class="lab">STRUCTURE 이야기 흐름</span>
+      <div class="flow">
+        <div class="step"><b>발단 (A)</b> &middot; William이 미트볼 냄새를 맡고 그냥 가려다 단호한 목소리에 붙잡힘</div>
+        <div class="step"><b>전개 (C)</b> &middot; 노점상이 &lsquo;냄새를 즐겼으니 값을 내라&rsquo;며 부당한 요구를 함</div>
+        <div class="step"><b>위기 (D)</b> &middot; William이 동전을 짤랑거리고 &lsquo;이미 냈다&rsquo;고 응수함</div>
+        <div class="step"><b>결말 (B)</b> &middot; &lsquo;냄새=먹기라면 소리=받기&rsquo;라는 반전 논리로 응수하고 떠남</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 배경지식 -->
+  <div id="p3-c6" class="tab-content">
+    <div class="sec-title">⑥ 지문의 배경지식</div>
+    <div class="bg-card"><b>여러 문화권의 &lsquo;냄새값&rsquo; 설화</b> &mdash; 부당한 요구에 기지로 맞서는 이야기는 세계 곳곳에 있다. 터키의 나스레딘 호자 일화처럼, 음식 냄새의 대가를 동전 소리로 갚는 모티프가 여러 민담에서 반복된다.</div>
+    <div class="bg-card"><b>유비 추론(analogy)</b> &mdash; &lsquo;냄새 맡기 : 먹기 = 소리 듣기 : 돈 받기&rsquo;라는 평행 구조로 상대의 논리를 그대로 되돌려준다. 부당한 전제를 받아들이는 척하면서 똑같은 방식으로 반박하는 화법이다.</div>
+    <div class="bg-card"><b>무형의 가치에 매기는 값</b> &mdash; 만질 수 없는 냄새에 대가를 요구할 수 있는가라는 물음을, 이 이야기는 유머로 풀어낸다. 소비와 대가의 본질을 가볍게 비트는 우화적 장치다.</div>
+    <div class="bg-card"><b>약자의 지혜</b> &mdash; 어린아이가 어른 상인의 억지를 힘이 아니라 논리와 재치로 무력화한다. &lsquo;꾀&rsquo;로 강자의 부당함을 이기는 트릭스터(trickster) 이야기의 전형이다.</div>
+  </div>
+
+  <!-- 변형문제 -->
+  <div id="p3-c7" class="tab-content">
+    <div class="sec-title">⑦ 변형문제 (인터랙티브)</div>
+
+    <div class="quiz-q" id="p3q1" data-answer="3">
+      <span class="qtype">글의 순서</span>
+      <div class="qtext">1. 주어진 글 (A) 다음에 이어질 순서로 가장 적절한 것은?</div>
+      <div class="passage-quote"><span class="lbl">[주어진 글 (A)]</span> One evening, little William smelled the aroma of meatballs at an elderly vendor&rsquo;s stand. Since there was no listed price, he decided to leave &mdash; but just as he turned to go, a firm voice stopped him.<br><br><span class="lbl">(B)</span> The shopkeeper shouted that William had come out of his pocket empty-handed. William replied that hearing the coins should be as good as receiving them, just as smelling is as good as eating, and walked home proudly.<br><span class="lbl">(C)</span> It was the vendor, demanding payment. When William protested that he had bought nothing, the vendor insisted he must pay because he had enjoyed the smell &mdash; smelling, he claimed, was as good as eating.<br><span class="lbl">(D)</span> Upset, William observed the man, then dipped his hand in his pocket and jingled some coins. When the delighted vendor told him to pay quickly, William said he had already paid.</div>
+      <div class="opt" onclick="pick(this,'p3q1',0)"><span class="ci">①</span>(B) - (C) - (D)</div>
+      <div class="opt" onclick="pick(this,'p3q1',1)"><span class="ci">②</span>(B) - (D) - (C)</div>
+      <div class="opt" onclick="pick(this,'p3q1',2)"><span class="ci">③</span>(C) - (B) - (D)</div>
+      <div class="opt" onclick="pick(this,'p3q1',3)"><span class="ci">④</span>(C) - (D) - (B)</div>
+      <div class="opt" onclick="pick(this,'p3q1',4)"><span class="ci">⑤</span>(D) - (C) - (B)</div>
+      <div class="explain" id="p3q1-exp">붙잡힘(A) &rarr; 그 목소리의 정체인 노점상의 요구(C) &rarr; 동전을 짤랑이며 &lsquo;이미 냈다&rsquo;고 응수(D) &rarr; 항의에 맞선 반전 논리와 결말(B). 정답 ④.</div>
+      <button class="reset-btn" onclick="resetQuiz('p3q1')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q2" data-answer="1">
+      <span class="qtype">지칭 추론</span>
+      <div class="qtext">2. 밑줄 친 부분이 가리키는 대상이 나머지 넷과 다른 것은?</div>
+      <div class="passage-quote">Just as William turned to leave, a firm voice stopped (a) <u>him</u>. &ldquo;You have to pay,&rdquo; (b) <u>he</u> said. William asked, &ldquo;Payment for what?&rdquo; (c) <u>He</u> didn&rsquo;t know how merely smelling meant that (d) <u>he</u> had to pay. In the end, (e) <u>he</u> smiled proudly and walked home.</div>
+      <div class="opt" onclick="pick(this,'p3q2',0)"><span class="ci">①</span>(a) him</div>
+      <div class="opt" onclick="pick(this,'p3q2',1)"><span class="ci">②</span>(b) he</div>
+      <div class="opt" onclick="pick(this,'p3q2',2)"><span class="ci">③</span>(c) He</div>
+      <div class="opt" onclick="pick(this,'p3q2',3)"><span class="ci">④</span>(d) he</div>
+      <div class="opt" onclick="pick(this,'p3q2',4)"><span class="ci">⑤</span>(e) he</div>
+      <div class="explain" id="p3q2-exp">(a)(c)(d)(e)는 모두 William을 가리키지만, (b) he는 값을 내라고 말한 노점상(the vendor)을 가리킨다. 정답 ②.</div>
+      <button class="reset-btn" onclick="resetQuiz('p3q2')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q3" data-answer="3">
+      <span class="qtype">내용 불일치</span>
+      <div class="qtext">3. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+      <div class="opt" onclick="pick(this,'p3q3',0)"><span class="ci">①</span>William은 미트볼에 가격표가 없어 사지 않고 그냥 가려 했다.</div>
+      <div class="opt" onclick="pick(this,'p3q3',1)"><span class="ci">②</span>노점상은 William이 냄새를 오래 즐겼으니 값을 내야 한다고 주장했다.</div>
+      <div class="opt" onclick="pick(this,'p3q3',2)"><span class="ci">③</span>William은 주머니에서 동전을 짤랑거려 소리를 들려주었다.</div>
+      <div class="opt" onclick="pick(this,'p3q3',3)"><span class="ci">④</span>노점상은 동전 소리를 듣고 만족하여 William을 그냥 보내 주었다.</div>
+      <div class="opt" onclick="pick(this,'p3q3',4)"><span class="ci">⑤</span>William은 냄새가 먹는 것과 같다면 소리도 돈을 받는 것과 같다고 했다.</div>
+      <div class="explain" id="p3q3-exp">노점상은 동전 소리를 듣고 오히려 &lsquo;언제 냈냐, 빈손으로 나왔잖아&rsquo;라며 화를 냈고, William이 반전 논리로 응수했다. 그냥 보내 주었다는 ④는 불일치. 정답 ④.</div>
+      <button class="reset-btn" onclick="resetQuiz('p3q3')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q4" data-answer="0">
+      <span class="qtype">제목 추론</span>
+      <div class="qtext">4. 윗글의 제목으로 가장 적절한 것은?</div>
+      <div class="opt" onclick="pick(this,'p3q4',0)"><span class="ci">①</span>Smelling Is as Good as Eating? A Boy&rsquo;s Clever Reply</div>
+      <div class="opt" onclick="pick(this,'p3q4',1)"><span class="ci">②</span>The Best Meatballs in the Whole Market</div>
+      <div class="opt" onclick="pick(this,'p3q4',2)"><span class="ci">③</span>How to Bargain with Street Vendors</div>
+      <div class="opt" onclick="pick(this,'p3q4',3)"><span class="ci">④</span>A Boy Who Dreamed of Becoming a Cook</div>
+      <div class="opt" onclick="pick(this,'p3q4',4)"><span class="ci">⑤</span>An Honest Vendor and His Loyal Customer</div>
+      <div class="explain" id="p3q4-exp">냄새값을 요구한 노점상에게 동전 소리로 되받아친 소년의 재치가 핵심이므로, &lsquo;냄새가 먹는 것과 같다고? 소년의 재치 있는 응수&rsquo;가 제목으로 적절. 정답 ①.</div>
+      <button class="reset-btn" onclick="resetQuiz('p3q4')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q5" data-answer="4">
+      <span class="qtype">어법 오류</span>
+      <div class="qtext">5. 밑줄 친 부분 중, 어법상 틀린 것은?</div>
+      <div class="passage-quote">The smell was so pleasant <u>① that</u> William had to stop by the stand. Just as William turned to leave, a firm voice <u>② stopped</u> him. After <u>③ observing</u> the man for a short while, William jingled a few coins. He smiled proudly and walked home, <u>④ leaving</u> the man surprised. If smelling is as good as eating, then hearing the sound of the coins should be as good as <u>⑤ receive</u> them.</div>
+      <div class="opt" onclick="pick(this,'p3q5',0)"><span class="ci">①</span>that</div>
+      <div class="opt" onclick="pick(this,'p3q5',1)"><span class="ci">②</span>stopped</div>
+      <div class="opt" onclick="pick(this,'p3q5',2)"><span class="ci">③</span>observing</div>
+      <div class="opt" onclick="pick(this,'p3q5',3)"><span class="ci">④</span>leaving</div>
+      <div class="opt" onclick="pick(this,'p3q5',4)"><span class="ci">⑤</span>receive</div>
+      <div class="explain" id="p3q5-exp">&lsquo;as good as&rsquo; 뒤는 eating과 병렬되는 동명사여야 하므로 receive가 아니라 receiving이 맞다. 정답 ⑤. (① so~that, ② 과거 stopped, ③ 전치사+동명사 observing, ④ 분사구문 leaving 모두 올바름)</div>
+      <button class="reset-btn" onclick="resetQuiz('p3q5')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 1 &middot; 빈칸 요약</span>
+      <div class="qtext">윗글의 요지를 요약한 다음 문장의 빈칸 (A), (B)를 완성하시오.</div>
+      <div class="cond">조건: 각 빈칸에 본문에 나온 단어를 그대로 찾아 쓸 것.</div>
+      <div class="summ">When the vendor demanded payment for the (A) <u>__________</u> of his meatballs, William paid with the (B) <u>__________</u> of his coins, arguing that hearing money is as good as receiving it.</div>
+      <textarea placeholder="(A) / (B) 답을 적어 보세요"></textarea>
+      <button class="ans-btn" onclick="toggleAns('p3e1')">모범답안 보기</button>
+      <div class="model-ans" id="p3e1"><span class="ml">모범답안</span>(A) smell &nbsp;(B) sound (또는 jingle)<br>&rarr; 노점상이 미트볼의 냄새(smell)값을 요구하자, William은 동전 소리(sound)로 값을 치른 셈이라며 받아쳤다.</div>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 2 &middot; 영작</span>
+      <div class="qtext">William이 노점상에게 &lsquo;이미 값을 냈다&rsquo;고 주장한 논리를 영어로 설명하시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 25단어 내외.</div>
+      <textarea placeholder="Write your answer in English..."></textarea>
+      <button class="ans-btn" onclick="toggleAns('p3e2')">모범답안 보기</button>
+      <div class="model-ans" id="p3e2"><span class="ml">모범답안</span>William argued that if smelling food is as good as eating it, then hearing the jingle of his coins should be as good as actually receiving them.</div>
+    </div>
+  </div>
+</section>
+
+<section id="p4" class="passage">
+  <div class="p-head">
+    <div class="pid">20-3</div>
+    <h2>읽기를 가르친 교사 Sandy</h2>
+    <div class="ko">A Teacher Who Helped Emma Find Confidence</div>
+  </div>
+  <div class="tabs">
+    <button id="p4-tb1" class="on" onclick="showTab('p4',1)">① 전문</button>
+    <button id="p4-tb2" onclick="showTab('p4',2)">② 문장분석</button>
+    <button id="p4-tb3" onclick="showTab('p4',3)">③ 핵심단어 표현</button>
+    <button id="p4-tb4" onclick="showTab('p4',4)">④ 전문해석</button>
+    <button id="p4-tb5" onclick="showTab('p4',5)">⑤ 주제와 요지</button>
+    <button id="p4-tb6" onclick="showTab('p4',6)">⑥ 배경지식</button>
+    <button id="p4-tb7" onclick="showTab('p4',7)">⑦ 변형문제</button>
+  </div>
+
+  <!-- 전문 -->
+  <div id="p4-c1" class="tab-content on">
+    <div class="sec-title">① 전문 (완성된 순서)</div>
+    <div class="fix-note">글의 순서 배열 지문입니다. 올바른 순서: <span class="fix">(A) &rarr; (D) &rarr; (B) &rarr; (C)</span> &nbsp;|&nbsp; (A) 부진아 Emma 소개 &rarr; (D) Emma의 의견 청취 &rarr; (B) 일대일 지도 도입 &rarr; (C) 향상과 자신감.</div>
+    <div class="full-box">
+      <span class="para">(A)</span><span class="snum">①</span>Sandy Robinson was a teacher in an elementary school. <span class="snum">②</span>In addition to a variety of other duties, every afternoon Sandy worked with small groups of third graders who were reading below grade level. <span class="snum">③</span>The goal was to raise the reading level of the students with whom she worked to help enable her school to ascend from its &ldquo;academic emergency&rdquo; status under the state&rsquo;s education rules. <span class="snum">④</span>Emma was in one of Sandy&rsquo;s afternoon reading groups, and she was not improving. <span class="snum">⑤</span>She lacked patience and often lost focus, at which point she became disruptive, primarily to amuse herself, or so it seemed. <span class="para">(D)</span><span class="snum">⑥</span>When Emma lost focus, it was difficult for Sandy to teach her or the other six students in the reading group. <span class="snum">⑦</span>Sandy spent a lot of time thinking about how she could help Emma keep her focus and be successful. <span class="snum">⑧</span>After much reflection, she decided to get her impression of how the reading group was going. <span class="snum">⑨</span>When they met later that week, Emma said something that really surprised her. <span class="snum">⑩</span>Emma shared that she felt like Sandy needed to be more patient with her when she sounded out words she was reading to the group. <span class="snum">⑪</span>Emma knew she was not good at it, and it made her nervous and want to get away from the group. <span class="para">(B)</span><span class="snum">⑫</span>That evening after school, Sandy reflected on what Emma had said. <span class="snum">⑬</span>Sandy recalled research suggesting she needed to increase the number of words Emma was reading to improve her ability to sound out words. <span class="snum">⑭</span>The next day, Sandy told her she would meet her for some one-on-one reading instruction in addition to the small-group time. <span class="snum">⑮</span>In those one-on-one meetings, Sandy let Emma select a book from a handful of books that were at her reading level. <span class="snum">⑯</span>Then Sandy would read a paragraph out loud and have Emma read one. <span class="para">(C)</span><span class="snum">⑰</span>They would continue to swap back and forth. <span class="snum">⑱</span>Slowly but surely, they saw improvement. <span class="snum">⑲</span>Over time, they were able to increase the reading level of the books as Emma&rsquo;s ability to sound out words improved. <span class="snum">⑳</span>Sandy also noticed that Emma came to reading group with her classmates and started to make it through the entire lesson without becoming disruptive or feeling anxious. <span class="snum">㉑</span>More than anything, her newfound confidence made her want to try and read other books!
+    </div>
+  </div>
+
+  <!-- 문장분석 -->
+  <div id="p4-c2" class="tab-content">
+    <div class="sec-title">② 문장분석 (전 21문장)</div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">①</span>Sandy Robinson was a teacher in an elementary school.</div>
+      <div class="literal">Sandy Robinson was a teacher <span class="sl">/</span> in an elementary school.</div>
+      <div class="trans">Sandy Robinson은 교사였다 / 한 초등학교의.</div>
+      <div class="gram"><div class="g1">◆ 2형식 be + 명사 보어</div><div class="g2">▶ Sandy Robinson <b>was a teacher</b></div><div class="g3">★ 인물 소개로 이야기 시작</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">②</span>In addition to a variety of other duties, every afternoon Sandy worked with small groups of third graders who were reading below grade level.</div>
+      <div class="literal">In addition to a variety of other duties, <span class="sl">/</span> every afternoon Sandy worked with <span class="sl">/</span> small groups of third graders <span class="sl">/</span> who were reading below grade level.</div>
+      <div class="trans">다양한 다른 업무에 더하여, / 매일 오후 Sandy는 ~와 함께 일했다 / 소그룹의 3학년 학생들과 / 학년 수준 이하로 읽고 있는.</div>
+      <div class="gram"><div class="g1">◆ in addition to + 명사</div><div class="g2">▶ <b>In addition to</b> a variety of other duties</div><div class="g3">★ '~에 더하여'; to는 전치사 (뒤에 명사)</div></div>
+      <div class="gram"><div class="g1">◆ 주격 관계대명사 who</div><div class="g2">▶ third graders <b>who</b> were reading below grade level</div><div class="g3">★ who절이 graders 수식; below grade level = 학년 수준 이하</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">③</span>The goal was to raise the reading level of the students with whom she worked to help enable her school to ascend from its &ldquo;academic emergency&rdquo; status under the state&rsquo;s education rules.</div>
+      <div class="literal">The goal was to raise the reading level <span class="sl">/</span> of the students with whom she worked <span class="sl">/</span> to help enable her school <span class="sl">/</span> to ascend from its &ldquo;academic emergency&rdquo; status <span class="sl">/</span> under the state&rsquo;s education rules.</div>
+      <div class="trans">목표는 읽기 수준을 끌어올리는 것이었다 / 자신이 가르치는 학생들의 / 학교가 ~하도록 돕기 위해 / &lsquo;학업 비상&rsquo; 상태에서 벗어나도록 / 주의 교육 규정상의.</div>
+      <div class="gram"><div class="g1">◆ be + to부정사 (보어)</div><div class="g2">▶ The goal <b>was to raise</b> the reading level</div><div class="g3">★ '~하는 것'; 주격보어 역할의 to부정사</div></div>
+      <div class="gram"><div class="g1">◆ 전치사 + 관계대명사 (with whom)</div><div class="g2">▶ the students <b>with whom</b> she worked</div><div class="g3">★ work with the students &rarr; with whom; '함께 일하는 학생들'</div></div>
+      <div class="gram"><div class="g1">◆ enable + O + to부정사</div><div class="g2">▶ help <b>enable</b> her school <b>to ascend</b></div><div class="g3">★ 'A가 ~할 수 있게 하다'; ascend(올라가다)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">④</span>Emma was in one of Sandy&rsquo;s afternoon reading groups, and she was not improving.</div>
+      <div class="literal">Emma was in one of Sandy&rsquo;s afternoon reading groups, <span class="sl">/</span> and she was not improving.</div>
+      <div class="trans">Emma는 Sandy의 오후 읽기 그룹 중 하나에 있었고, / 그녀는 나아지지 않고 있었다.</div>
+      <div class="gram"><div class="g1">◆ one of + 복수명사</div><div class="g2">▶ <b>one of</b> Sandy&rsquo;s afternoon reading groups</div><div class="g3">★ '~ 중 하나'; of 뒤 복수형</div></div>
+      <div class="gram"><div class="g1">◆ 과거진행 (was + -ing)</div><div class="g2">▶ she <b>was not improving</b></div><div class="g3">★ 당시 진행 중인 상태; 문제 상황 제시</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑤</span>She lacked patience and often lost focus, at which point she became disruptive, primarily to amuse herself, or so it seemed.</div>
+      <div class="literal">She lacked patience and often lost focus, <span class="sl">/</span> at which point she became disruptive, <span class="sl">/</span> primarily to amuse herself, <span class="sl">/</span> or so it seemed.</div>
+      <div class="trans">그녀는 인내심이 부족했고 자주 집중을 잃었으며, / 그 시점에 수업을 방해하게 되었다, / 주로 자신을 즐겁게 하려고, / 적어도 그렇게 보였다.</div>
+      <div class="gram"><div class="g1">◆ 관계사 + 명사 (at which point)</div><div class="g2">▶ ~ lost focus, <b>at which point</b> she became disruptive</div><div class="g3">★ '그리고 그 시점에'; 앞 문장 전체를 이어받는 계속적 용법</div></div>
+      <div class="gram"><div class="g1">◆ 목적의 to부정사 + 재귀대명사</div><div class="g2">▶ to <b>amuse herself</b></div><div class="g3">★ '자신을 즐겁게 하려고'; 주어=목적어라 재귀대명사</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑥</span>When Emma lost focus, it was difficult for Sandy to teach her or the other six students in the reading group.</div>
+      <div class="literal">When Emma lost focus, <span class="sl">/</span> it was difficult for Sandy <span class="sl">/</span> to teach her or the other six students <span class="sl">/</span> in the reading group.</div>
+      <div class="trans">Emma가 집중을 잃으면, / Sandy에게는 어려웠다 / 그녀나 다른 여섯 학생을 가르치는 것이 / 그 읽기 그룹의.</div>
+      <div class="gram"><div class="g1">◆ 가주어 it ~ 진주어 to부정사</div><div class="g2">▶ <b>it</b> was difficult ~ <b>to teach</b> her</div><div class="g3">★ it은 가주어, to teach 이하가 진주어</div></div>
+      <div class="gram"><div class="g1">◆ for + 의미상 주어</div><div class="g2">▶ difficult <b>for Sandy</b> to teach</div><div class="g3">★ to teach의 의미상 주어는 for Sandy</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑦</span>Sandy spent a lot of time thinking about how she could help Emma keep her focus and be successful.</div>
+      <div class="literal">Sandy spent a lot of time <span class="sl">/</span> thinking about <span class="sl">/</span> how she could help Emma <span class="sl">/</span> keep her focus and be successful.</div>
+      <div class="trans">Sandy는 많은 시간을 보냈다 / ~에 대해 생각하며 / 어떻게 Emma를 도울 수 있을지 / 집중을 유지하고 성공하도록.</div>
+      <div class="gram"><div class="g1">◆ spend 시간 + -ing</div><div class="g2">▶ spent a lot of time <b>thinking</b></div><div class="g3">★ '~하는 데 시간을 쓰다'</div></div>
+      <div class="gram"><div class="g1">◆ help + O + (to) 동사원형</div><div class="g2">▶ help Emma <b>keep</b> her focus and <b>be</b> successful</div><div class="g3">★ help 뒤 원형부정사; keep과 be가 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑧</span>After much reflection, she decided to get her impression of how the reading group was going.</div>
+      <div class="literal">After much reflection, <span class="sl">/</span> she decided to get her impression <span class="sl">/</span> of how the reading group was going.</div>
+      <div class="trans">많은 고민 끝에, / 그녀는 Emma의 생각을 들어 보기로 결심했다 / 읽기 그룹이 어떻게 되어 가고 있는지에 대한.</div>
+      <div class="gram"><div class="g1">◆ decide to + 동사원형</div><div class="g2">▶ she <b>decided to get</b> her impression</div><div class="g3">★ '~하기로 결심하다'; get her impression = 그녀의 생각/느낌을 듣다</div></div>
+      <div class="gram"><div class="g1">◆ 간접의문문 (의문사 + S + V)</div><div class="g2">▶ of <b>how the reading group was going</b></div><div class="g3">★ 전치사 of의 목적어 명사절</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑨</span>When they met later that week, Emma said something that really surprised her.</div>
+      <div class="literal">When they met later that week, <span class="sl">/</span> Emma said something <span class="sl">/</span> that really surprised her.</div>
+      <div class="trans">그 주 후반에 그들이 만났을 때, / Emma는 무언가를 말했다 / 그녀를 정말 놀라게 한.</div>
+      <div class="gram"><div class="g1">◆ 주격 관계대명사 that (-thing 선행사)</div><div class="g2">▶ something <b>that</b> really surprised her</div><div class="g3">★ -thing 류 선행사는 주로 that으로 받음</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑩</span>Emma shared that she felt like Sandy needed to be more patient with her when she sounded out words she was reading to the group.</div>
+      <div class="literal">Emma shared that <span class="sl">/</span> she felt like Sandy needed to be more patient with her <span class="sl">/</span> when she sounded out words <span class="sl">/</span> she was reading to the group.</div>
+      <div class="trans">Emma는 ~라고 털어놓았다 / Sandy가 자신에게 더 인내심을 가져야 할 것 같다고 / 자신이 단어를 소리 내어 읽을 때 / 그룹에게 읽어 주고 있던.</div>
+      <div class="gram"><div class="g1">◆ feel like + 절</div><div class="g2">▶ she <b>felt like</b> Sandy needed to be more patient</div><div class="g3">★ '~인 것 같다'; like가 접속사처럼 쓰임</div></div>
+      <div class="gram"><div class="g1">◆ sound out / 목적격 관대 생략</div><div class="g2">▶ <b>sounded out</b> words (that) she was reading</div><div class="g3">★ sound out = 소리 내어 읽다; words를 관계절이 수식</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑪</span>Emma knew she was not good at it, and it made her nervous and want to get away from the group.</div>
+      <div class="literal">Emma knew she was not good at it, <span class="sl">/</span> and it made her nervous <span class="sl">/</span> and want to get away from the group.</div>
+      <div class="trans">Emma는 자신이 그것을 잘 못한다는 걸 알았고, / 그것이 그녀를 긴장하게 만들었으며 / 그룹에서 벗어나고 싶게 했다.</div>
+      <div class="gram"><div class="g1">◆ make + O + 형용사/동사원형 (병렬)</div><div class="g2">▶ made her <b>nervous</b> and <b>want</b> to get away</div><div class="g3">★ 사역 make의 보어: 형용사(nervous)와 동사원형(want)이 병렬</div></div>
+      <div class="gram"><div class="g1">◆ be good at</div><div class="g2">▶ she was <b>not good at</b> it</div><div class="g3">★ '~을 잘하다'; at 뒤 it(= 소리 내어 읽기)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑫</span>That evening after school, Sandy reflected on what Emma had said.</div>
+      <div class="literal">That evening after school, <span class="sl">/</span> Sandy reflected on <span class="sl">/</span> what Emma had said.</div>
+      <div class="trans">그날 방과 후 저녁에, / Sandy는 ~을 곰곰이 생각했다 / Emma가 한 말을.</div>
+      <div class="gram"><div class="g1">◆ reflect on + 명사절</div><div class="g2">▶ Sandy <b>reflected on what</b> Emma had said</div><div class="g3">★ reflect on(~을 숙고하다); what절(~한 것)이 목적어</div></div>
+      <div class="gram"><div class="g1">◆ 과거완료 (had + p.p.)</div><div class="g2">▶ what Emma <b>had said</b></div><div class="g3">★ 숙고한 시점(과거)보다 앞선 말 &rarr; 과거완료</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑬</span>Sandy recalled research suggesting she needed to increase the number of words Emma was reading to improve her ability to sound out words.</div>
+      <div class="literal">Sandy recalled research <span class="sl">/</span> suggesting she needed to increase the number of words <span class="sl">/</span> Emma was reading <span class="sl">/</span> to improve her ability to sound out words.</div>
+      <div class="trans">Sandy는 연구를 떠올렸다 / 그녀가 단어 수를 늘려야 한다고 시사하는 / Emma가 읽고 있는 / 단어를 소리 내어 읽는 능력을 향상시키기 위해.</div>
+      <div class="gram"><div class="g1">◆ 현재분사구 후치수식 (suggesting)</div><div class="g2">▶ research <b>suggesting</b> she needed to increase ~</div><div class="g3">★ suggesting이 research 수식; '~을 시사하는 연구'</div></div>
+      <div class="gram"><div class="g1">◆ 어휘/내용 핵심: increase the number</div><div class="g2">▶ <b>increase</b> the number of words Emma was reading</div><div class="g3">★ 읽는 단어 수를 '늘려야' 함 (decrease 아님 - 내용 일치 포인트)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑭</span>The next day, Sandy told her she would meet her for some one-on-one reading instruction in addition to the small-group time.</div>
+      <div class="literal">The next day, Sandy told her <span class="sl">/</span> she would meet her <span class="sl">/</span> for some one-on-one reading instruction <span class="sl">/</span> in addition to the small-group time.</div>
+      <div class="trans">다음 날, Sandy는 그녀에게 말했다 / 자신이 그녀를 만나겠다고 / 일대일 읽기 지도를 위해 / 소그룹 시간에 더하여.</div>
+      <div class="gram"><div class="g1">◆ tell + 사람 + that절 (that 생략)</div><div class="g2">▶ Sandy <b>told her</b> (that) she would meet ~</div><div class="g3">★ 4형식 tell + IO + DO(명사절)</div></div>
+      <div class="gram"><div class="g1">◆ one-on-one (복합형용사)</div><div class="g2">▶ <b>one-on-one</b> reading instruction</div><div class="g3">★ '일대일의'; in addition to(~에 더하여)</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑮</span>In those one-on-one meetings, Sandy let Emma select a book from a handful of books that were at her reading level.</div>
+      <div class="literal">In those one-on-one meetings, <span class="sl">/</span> Sandy let Emma select a book <span class="sl">/</span> from a handful of books <span class="sl">/</span> that were at her reading level.</div>
+      <div class="trans">그 일대일 만남에서, / Sandy는 Emma가 책 한 권을 고르게 했다 / 몇 권의 책 중에서 / 그녀의 읽기 수준에 맞는.</div>
+      <div class="gram"><div class="g1">◆ 사역동사 let + O + 동사원형</div><div class="g2">▶ Sandy <b>let Emma select</b> a book</div><div class="g3">★ let + 목적어 + 원형부정사(select); to select 아님</div></div>
+      <div class="gram"><div class="g1">◆ 주격 관계대명사 that</div><div class="g2">▶ a handful of books <b>that</b> were at her reading level</div><div class="g3">★ that절이 books 수식; a handful of = 소수의</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑯</span>Then Sandy would read a paragraph out loud and have Emma read one.</div>
+      <div class="literal">Then Sandy would read a paragraph out loud <span class="sl">/</span> and have Emma read one.</div>
+      <div class="trans">그런 다음 Sandy가 한 문단을 소리 내어 읽고 / Emma가 한 문단을 읽게 했다.</div>
+      <div class="gram"><div class="g1">◆ 사역동사 have + O + 동사원형</div><div class="g2">▶ <b>have Emma read</b> one</div><div class="g3">★ have + 목적어 + 원형부정사(read); 'Emma가 읽게 하다'</div></div>
+      <div class="gram"><div class="g1">◆ 조동사 would (과거의 반복)</div><div class="g2">▶ Sandy <b>would read</b> ~ and have ~</div><div class="g3">★ '~하곤 했다'; 반복된 습관</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑰</span>They would continue to swap back and forth.</div>
+      <div class="literal">They would continue to swap <span class="sl">/</span> back and forth.</div>
+      <div class="trans">그들은 계속 주고받곤 했다 / 번갈아 가며.</div>
+      <div class="gram"><div class="g1">◆ continue to + 동사원형</div><div class="g2">▶ <b>continue to swap</b></div><div class="g3">★ swap = 주고받다; back and forth = 번갈아, 왔다 갔다</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑱</span>Slowly but surely, they saw improvement.</div>
+      <div class="literal">Slowly but surely, <span class="sl">/</span> they saw improvement.</div>
+      <div class="trans">느리지만 확실하게, / 그들은 향상을 보았다.</div>
+      <div class="gram"><div class="g1">◆ 관용 표현 slowly but surely</div><div class="g2">▶ <b>Slowly but surely</b>, they saw improvement</div><div class="g3">★ '더디지만 확실하게'; 점진적 변화 강조</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑲</span>Over time, they were able to increase the reading level of the books as Emma&rsquo;s ability to sound out words improved.</div>
+      <div class="literal">Over time, <span class="sl">/</span> they were able to increase the reading level of the books <span class="sl">/</span> as Emma&rsquo;s ability to sound out words improved.</div>
+      <div class="trans">시간이 지나면서, / 그들은 책의 읽기 수준을 높일 수 있었다 / Emma가 단어를 소리 내어 읽는 능력이 향상됨에 따라.</div>
+      <div class="gram"><div class="g1">◆ be able to + 동사원형</div><div class="g2">▶ they <b>were able to increase</b> the reading level</div><div class="g3">★ '~할 수 있었다'; can의 과거 대용</div></div>
+      <div class="gram"><div class="g1">◆ 접속사 as (~함에 따라)</div><div class="g2">▶ <b>as</b> Emma&rsquo;s ability ~ improved</div><div class="g3">★ 비례/시간의 as; 능력 향상과 책 수준 상승의 동반</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">⑳</span>Sandy also noticed that Emma came to reading group with her classmates and started to make it through the entire lesson without becoming disruptive or feeling anxious.</div>
+      <div class="literal">Sandy also noticed that <span class="sl">/</span> Emma came to reading group with her classmates <span class="sl">/</span> and started to make it through the entire lesson <span class="sl">/</span> without becoming disruptive or feeling anxious.</div>
+      <div class="trans">Sandy는 또한 ~을 알아챘다 / Emma가 반 친구들과 함께 읽기 그룹에 오고 / 수업 전체를 끝까지 해내기 시작했다는 것을 / 방해가 되거나 불안을 느끼지 않고서.</div>
+      <div class="gram"><div class="g1">◆ make it through</div><div class="g2">▶ <b>make it through</b> the entire lesson</div><div class="g3">★ '(끝까지) 해내다, 버텨내다'</div></div>
+      <div class="gram"><div class="g1">◆ without + 동명사 (병렬)</div><div class="g2">▶ <b>without becoming</b> disruptive or <b>feeling</b> anxious</div><div class="g3">★ '~하지 않고서'; 동명사 두 개가 or로 병렬</div></div>
+    </div>
+
+    <div class="sent-block">
+      <div class="eng-box"><span class="snum">㉑</span>More than anything, her newfound confidence made her want to try and read other books!</div>
+      <div class="literal">More than anything, <span class="sl">/</span> her newfound confidence <span class="sl">/</span> made her want to try and read other books!</div>
+      <div class="trans">무엇보다도, / 그녀가 새로 얻은 자신감이 / 그녀로 하여금 다른 책들도 시도해 읽고 싶게 만들었다!</div>
+      <div class="gram"><div class="g1">◆ 사역동사 make + O + 동사원형</div><div class="g2">▶ confidence <b>made her want</b> to try ~</div><div class="g3">★ '그녀가 ~하고 싶게 만들었다'; 결말의 긍정 정서</div></div>
+      <div class="gram"><div class="g1">◆ newfound (복합형용사)</div><div class="g2">▶ her <b>newfound</b> confidence</div><div class="g3">★ '새로 얻은'; 변화의 결과(자신감)를 강조</div></div>
+    </div>
+  </div>
+
+  <!-- 핵심단어 -->
+  <div id="p4-c3" class="tab-content">
+    <div class="sec-title">③ 핵심단어 및 표현</div>
+    <div class="word-row"><span class="w">duty</span><span class="pos">n.</span><span class="mean">의무, 직무</span><span class="deriv">파생어: <b>dutiful</b>(adj.), <b>due</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">below grade level</span><span class="pos">구</span><span class="mean">학년 수준 이하의</span><span class="deriv">반대: <b>above grade level</b></span></div>
+    <div class="word-row"><span class="w">ascend</span><span class="pos">v.</span><span class="mean">올라가다, 상승하다</span><span class="deriv">파생어: <b>ascent</b>(n.), 반의어 <b>descend</b>(v.)</span></div>
+    <div class="word-row"><span class="w">status</span><span class="pos">n.</span><span class="mean">상태, 지위</span><span class="deriv">파생어: &mdash;</span></div>
+    <div class="word-row"><span class="w">lack</span><span class="pos">v.</span><span class="mean">~이 부족하다</span><span class="deriv">파생어: <b>lacking</b>(adj.), <b>lack</b>(n.)</span></div>
+    <div class="word-row"><span class="w">patience</span><span class="pos">n.</span><span class="mean">인내심</span><span class="deriv">파생어: <b>patient</b>(adj.), <b>patiently</b>(adv.)</span></div>
+    <div class="word-row"><span class="w">lose focus</span><span class="pos">구</span><span class="mean">집중을 잃다</span><span class="deriv">파생어: <b>focus</b>(n./v.)</span></div>
+    <div class="word-row"><span class="w">disruptive</span><span class="pos">adj.</span><span class="mean">방해하는, 지장을 주는</span><span class="deriv">파생어: <b>disrupt</b>(v.), <b>disruption</b>(n.)</span></div>
+    <div class="word-row"><span class="w">reflection</span><span class="pos">n.</span><span class="mean">숙고, 성찰</span><span class="deriv">파생어: <b>reflect</b>(v.), <b>reflective</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">impression</span><span class="pos">n.</span><span class="mean">인상, 느낌, 생각</span><span class="deriv">파생어: <b>impress</b>(v.), <b>impressive</b>(adj.)</span></div>
+    <div class="word-row"><span class="w">sound out</span><span class="pos">구</span><span class="mean">(단어를) 소리 내어 읽다</span><span class="deriv">유의어: <b>decode</b></span></div>
+    <div class="word-row"><span class="w">one-on-one</span><span class="pos">adj.</span><span class="mean">일대일의</span><span class="deriv">유의어: <b>individual</b></span></div>
+    <div class="word-row"><span class="w">swap</span><span class="pos">v.</span><span class="mean">주고받다, 교환하다</span><span class="deriv">유의어: <b>exchange</b>, <b>switch</b></span></div>
+    <div class="word-row"><span class="w">anxious</span><span class="pos">adj.</span><span class="mean">불안한, 염려하는</span><span class="deriv">파생어: <b>anxiety</b>(n.)</span></div>
+    <div class="word-row"><span class="w">newfound</span><span class="pos">adj.</span><span class="mean">새로 얻은, 새로 발견한</span><span class="deriv">파생어: <b>find</b>(v.)</span></div>
+  </div>
+
+  <!-- 전문해석 -->
+  <div id="p4-c4" class="tab-content">
+    <div class="sec-title">④ 전문해석</div>
+    <div class="interp">Sandy Robinson은 한 초등학교의 교사였다. 여러 다른 업무에 더해, 그녀는 매일 오후 학년 수준에 못 미치게 읽는 3학년 학생들의 소그룹을 지도했다. 목표는 자신이 가르치는 학생들의 읽기 수준을 끌어올려, 주 교육 규정상 학교가 &lsquo;학업 비상(academic emergency)&rsquo; 상태에서 벗어날 수 있도록 돕는 것이었다. Emma는 Sandy의 오후 읽기 그룹 중 하나에 속해 있었는데, 좀처럼 나아지지 않았다. 그녀는 인내심이 부족했고 자주 집중을 잃었으며, 그럴 때면 수업을 방해하곤 했는데, 주로 자기 자신을 즐겁게 하려는 듯 보였다. Emma가 집중을 잃으면 Sandy가 그녀나 읽기 그룹의 다른 여섯 학생을 가르치기가 어려웠다. Sandy는 어떻게 하면 Emma가 집중을 유지하고 성공할 수 있도록 도울지 오랫동안 고민했다. 많은 고민 끝에, 그녀는 읽기 그룹이 어떻게 되어 가고 있는지에 대한 Emma의 생각을 들어 보기로 했다. 그 주 후반에 둘이 만났을 때, Emma는 그녀를 정말 놀라게 하는 말을 했다. Emma는 자신이 그룹 앞에서 단어를 소리 내어 읽을 때 Sandy가 좀 더 인내심을 가져 주면 좋겠다는 생각이 든다고 털어놓았다. Emma는 자신이 그것을 잘 못한다는 걸 알았고, 그것이 자신을 긴장하게 만들어 그룹에서 벗어나고 싶게 했다고 했다. 그날 방과 후 저녁, Sandy는 Emma가 한 말을 곰곰이 되새겼다. Sandy는 Emma가 단어를 소리 내어 읽는 능력을 키우려면 Emma가 읽는 단어의 수를 늘려야 한다고 시사하는 연구를 떠올렸다. 다음 날, Sandy는 소그룹 시간에 더해 일대일 읽기 지도를 위해 그녀를 만나겠다고 말했다. 그 일대일 만남에서 Sandy는 Emma의 읽기 수준에 맞는 몇 권의 책 중에서 한 권을 Emma가 직접 고르게 했다. 그런 다음 Sandy가 한 문단을 소리 내어 읽고, Emma가 한 문단을 읽게 했다. 그들은 그렇게 계속 번갈아 가며 읽었다. 더디지만 확실하게, 둘은 향상을 확인했다. 시간이 지나면서 Emma가 단어를 소리 내어 읽는 능력이 향상됨에 따라, 그들은 책의 읽기 수준을 점점 높일 수 있었다. Sandy는 또한 Emma가 반 친구들과 함께 읽기 그룹에 오고, 수업을 방해하거나 불안해하지 않으면서 수업 전체를 끝까지 해내기 시작했다는 것을 알아챘다. 무엇보다도, 새로 얻은 자신감이 Emma로 하여금 다른 책들도 읽어 보고 싶게 만들었다!</div>
+  </div>
+
+  <!-- 주제와 요지 -->
+  <div id="p4-c5" class="tab-content">
+    <div class="sec-title">⑤ 주제와 요지</div>
+    <div class="tm-card"><span class="lab">TOPIC 주제</span><p>학생의 의견을 반영한 일대일 읽기 지도로 읽기 부진 학생이 자신감을 회복한 사례</p></div>
+    <div class="tm-card"><span class="lab">MAIN IDEA 요지</span><p>교사 Sandy는 집중을 못 하고 수업을 방해하던 Emma에게 직접 생각을 물어, 단어를 소리 내어 읽을 때 더 인내심이 필요하다는 점을 알게 되었고, 문단을 번갈아 읽는 일대일 지도를 도입해 Emma의 읽기 실력과 자신감을 함께 키웠다.</p></div>
+    <div class="tm-card"><span class="lab">STRUCTURE 이야기 흐름 (A→D→B→C)</span>
+      <div class="flow">
+        <div class="step"><b>(A) 발단</b> &middot; 읽기 부진 3학년을 지도하는 Sandy, 나아지지 않고 수업을 방해하는 Emma</div>
+        <div class="step"><b>(D) 전개</b> &middot; 고민하던 Sandy가 Emma의 생각을 묻자, &lsquo;단어 읽을 때 더 인내심을 가져 달라&rsquo;는 뜻밖의 답을 들음</div>
+        <div class="step"><b>(B) 전개</b> &middot; 그 말을 되새긴 Sandy가 일대일 지도를 도입, 문단을 번갈아 읽는 방식을 시작</div>
+        <div class="step"><b>(C) 결말</b> &middot; 번갈아 읽기로 실력이 향상되고, 자신감을 얻은 Emma가 다른 책도 읽고 싶어 함</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 배경지식 -->
+  <div id="p4-c6" class="tab-content">
+    <div class="sec-title">⑥ 지문의 배경지식</div>
+    <div class="bg-card"><b>소리 내어 읽기(sounding out)와 해독</b> &mdash; 글자를 소리로 바꿔 단어를 읽어 내는 해독(decoding) 능력은 초기 읽기의 핵심이다. 본문에서 Sandy가 떠올린 연구처럼, 읽는 단어의 양을 늘리면 이 해독 능력이 향상된다고 알려져 있다.</div>
+    <div class="bg-card"><b>&lsquo;academic emergency&rsquo; 등급</b> &mdash; 미국 일부 주에서 학교의 학업 성취도가 기준에 크게 못 미칠 때 부여하는 평가 등급이다. 해당 학교는 학생들의 읽기 수준을 끌어올려 이 상태에서 벗어나야 하는 압박을 받는다.</div>
+    <div class="bg-card"><b>학습자 중심 지도</b> &mdash; 교사가 학생에게 직접 의견을 물어 수업을 조정하는 접근이다. Emma의 솔직한 피드백(&lsquo;더 인내심을 가져 달라&rsquo;)이 지도 방식을 바꾸는 출발점이 되었다는 점이 이 글의 핵심이다.</div>
+    <div class="bg-card"><b>함께 읽기(paired reading)</b> &mdash; 교사와 학생이 문단을 번갈아 소리 내어 읽는 기법이다. 혼자 읽는 부담을 줄이고 유창성과 자신감을 길러 주어, 읽기 부진 학생에게 효과적인 방법으로 자주 활용된다.</div>
+  </div>
+
+  <!-- 변형문제 -->
+  <div id="p4-c7" class="tab-content">
+    <div class="sec-title">⑦ 변형문제 (인터랙티브)</div>
+
+    <div class="quiz-q" id="p4q1" data-answer="3">
+      <span class="qtype">글의 순서</span>
+      <div class="qtext">1. 주어진 글 (A)에 이어질 순서로 가장 적절한 것은?</div>
+      <div class="passage-quote"><b>(A)</b> 읽기 부진 3학년을 지도하는 Sandy의 그룹에 Emma가 있는데, 집중을 잃고 수업을 방해하며 좀처럼 나아지지 않는다.<br><b>(B)</b> 그날 저녁 Sandy는 Emma의 말을 되새기고, 연구를 떠올려 일대일 지도를 도입해 문단을 번갈아 읽는 방식을 시작한다.<br><b>(C)</b> 번갈아 읽기로 실력이 향상되고, 자신감을 얻은 Emma가 다른 책도 읽고 싶어 한다.<br><b>(D)</b> 고민하던 Sandy가 Emma의 생각을 묻자, Emma는 단어를 읽을 때 더 인내심을 가져 달라고 말한다.</div>
+      <div class="opt" onclick="pick(this,'p4q1',0)"><span class="ci">①</span>(B) - (D) - (C)</div>
+      <div class="opt" onclick="pick(this,'p4q1',1)"><span class="ci">②</span>(B) - (C) - (D)</div>
+      <div class="opt" onclick="pick(this,'p4q1',2)"><span class="ci">③</span>(D) - (C) - (B)</div>
+      <div class="opt" onclick="pick(this,'p4q1',3)"><span class="ci">④</span>(D) - (B) - (C)</div>
+      <div class="opt" onclick="pick(this,'p4q1',4)"><span class="ci">⑤</span>(C) - (B) - (D)</div>
+      <div class="explain" id="p4q1-exp">문제 상황(A) &rarr; Emma의 생각 청취(D) &rarr; 그 말을 반영한 일대일 지도 도입(B) &rarr; 향상과 자신감(C). 정답 ④.</div>
+      <button class="reset-btn" onclick="resetQuiz('p4q1')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q2" data-answer="1">
+      <span class="qtype">지칭 추론</span>
+      <div class="qtext">2. 밑줄 친 (a)~(e) 중에서 가리키는 대상이 나머지 넷과 <u>다른</u> 것은?</div>
+      <div class="passage-quote">Sandy raised the reading level of the students with whom <u>(a) she</u> worked. Emma was in one of Sandy's groups, and <u>(b) she</u> was not improving. Sandy thought about how <u>(c) she</u> could help Emma. After much reflection, <u>(d) she</u> decided to get Emma's impression. That evening, <u>(e) she</u> reflected on what Emma had said.</div>
+      <div class="opt" onclick="pick(this,'p4q2',0)"><span class="ci">①</span>(a) she</div>
+      <div class="opt" onclick="pick(this,'p4q2',1)"><span class="ci">②</span>(b) she</div>
+      <div class="opt" onclick="pick(this,'p4q2',2)"><span class="ci">③</span>(c) she</div>
+      <div class="opt" onclick="pick(this,'p4q2',3)"><span class="ci">④</span>(d) she</div>
+      <div class="opt" onclick="pick(this,'p4q2',4)"><span class="ci">⑤</span>(e) she</div>
+      <div class="explain" id="p4q2-exp">(a)(c)(d)(e)는 모두 교사 Sandy를 가리키지만, (b) she는 나아지지 않던 학생 &lsquo;Emma&rsquo;를 가리킨다. 정답 ②.</div>
+      <button class="reset-btn" onclick="resetQuiz('p4q2')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q3" data-answer="3">
+      <span class="qtype">내용 불일치</span>
+      <div class="qtext">3. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+      <div class="opt" onclick="pick(this,'p4q3',0)"><span class="ci">①</span>Sandy는 매일 오후 학년 수준에 못 미치게 읽는 3학년 소그룹을 지도했다.</div>
+      <div class="opt" onclick="pick(this,'p4q3',1)"><span class="ci">②</span>Emma는 집중을 잃으면 수업을 방해하곤 했다.</div>
+      <div class="opt" onclick="pick(this,'p4q3',2)"><span class="ci">③</span>Emma는 Sandy가 단어 읽을 때 더 인내심을 가져 주길 바란다고 말했다.</div>
+      <div class="opt" onclick="pick(this,'p4q3',3)"><span class="ci">④</span>Sandy는 Emma가 읽는 단어의 수를 줄여야 한다고 생각했다.</div>
+      <div class="opt" onclick="pick(this,'p4q3',4)"><span class="ci">⑤</span>일대일 지도 후 Emma는 자신감을 얻어 다른 책도 읽고 싶어 했다.</div>
+      <div class="explain" id="p4q3-exp">⑬문장에서 Sandy는 읽는 단어 수를 &lsquo;늘려야(increase)&rsquo; 한다고 떠올렸다. &lsquo;줄여야&rsquo;라는 ④는 불일치. 정답 ④.</div>
+      <button class="reset-btn" onclick="resetQuiz('p4q3')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q4" data-answer="0">
+      <span class="qtype">빈칸 추론</span>
+      <div class="qtext">4. 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+      <div class="passage-quote">More than anything, her newfound <u>_______</u> made her want to try and read other books!</div>
+      <div class="opt" onclick="pick(this,'p4q4',0)"><span class="ci">①</span>confidence</div>
+      <div class="opt" onclick="pick(this,'p4q4',1)"><span class="ci">②</span>anxiety</div>
+      <div class="opt" onclick="pick(this,'p4q4',2)"><span class="ci">③</span>boredom</div>
+      <div class="opt" onclick="pick(this,'p4q4',3)"><span class="ci">④</span>fear</div>
+      <div class="opt" onclick="pick(this,'p4q4',4)"><span class="ci">⑤</span>doubt</div>
+      <div class="explain" id="p4q4-exp">실력이 향상되고 방해 없이 수업을 끝까지 해내게 되어 다른 책도 읽고 싶어 했으므로 '자신감(confidence)'이 적절. 정답 ①.</div>
+      <button class="reset-btn" onclick="resetQuiz('p4q4')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q5" data-answer="3">
+      <span class="qtype">어법 오류</span>
+      <div class="qtext">5. 밑줄 친 부분 중, 어법상 틀린 것은?</div>
+      <div class="passage-quote">Every afternoon Sandy worked with small groups of third graders <u>① who</u> were reading below grade level. Sandy spent a lot of time <u>② thinking</u> about how she could help Emma. After much reflection, she decided to get her impression of how the reading group <u>③ was</u> going. In those meetings, Sandy let Emma <u>④ to select</u> a book at her reading level. Then Sandy would read a paragraph and <u>⑤ have</u> Emma read one.</div>
+      <div class="opt" onclick="pick(this,'p4q5',0)"><span class="ci">①</span>who</div>
+      <div class="opt" onclick="pick(this,'p4q5',1)"><span class="ci">②</span>thinking</div>
+      <div class="opt" onclick="pick(this,'p4q5',2)"><span class="ci">③</span>was</div>
+      <div class="opt" onclick="pick(this,'p4q5',3)"><span class="ci">④</span>to select</div>
+      <div class="opt" onclick="pick(this,'p4q5',4)"><span class="ci">⑤</span>have</div>
+      <div class="explain" id="p4q5-exp">사역동사 let은 목적격보어로 원형부정사를 취하므로 to select가 아니라 select가 맞다. 정답 ④. (② spend time -ing, ⑤ have+O+원형 모두 올바름)</div>
+      <button class="reset-btn" onclick="resetQuiz('p4q5')">&#8634; 다시풀기</button>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 1 &middot; 빈칸 요약</span>
+      <div class="qtext">윗글의 내용을 요약한 다음 문장의 빈칸 (A), (B)를 완성하시오.</div>
+      <div class="cond">조건: 각 빈칸에 본문에 나온 단어를 활용하여 쓸 것.</div>
+      <div class="summ">By asking for Emma&rsquo;s opinion, Sandy learned that Emma wanted her to be more (A) <u>__________</u>; she then gave one-on-one instruction, and over time Emma&rsquo;s reading improved and her (B) <u>__________</u> grew.</div>
+      <textarea placeholder="(A) / (B) 답을 적어 보세요"></textarea>
+      <button class="ans-btn" onclick="toggleAns('p4e1')">모범답안 보기</button>
+      <div class="model-ans" id="p4e1"><span class="ml">모범답안</span>(A) patient &nbsp;(B) confidence<br>&rarr; Emma의 의견을 물어 더 인내심(patient)을 가져 달라는 뜻을 안 Sandy가 일대일 지도를 했고, 시간이 지나며 읽기 실력과 자신감(confidence)이 자랐다.</div>
+    </div>
+
+    <div class="essay-q">
+      <span class="etag">서술형 2 &middot; 영작</span>
+      <div class="qtext">Sandy가 Emma의 읽기 실력을 키우기 위해 사용한 일대일 지도 방법을 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 25단어 내외.</div>
+      <textarea placeholder="Write your answer in English..."></textarea>
+      <button class="ans-btn" onclick="toggleAns('p4e2')">모범답안 보기</button>
+      <div class="model-ans" id="p4e2"><span class="ml">모범답안</span>Sandy let Emma choose a book at her level, and they took turns reading paragraphs aloud, gradually raising the reading level as Emma&rsquo;s ability improved.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function showPassage(id){
+  var secs=document.querySelectorAll('.passage');
+  for(var i=0;i<secs.length;i++){secs[i].className='passage';}
+  var cov=document.getElementById('cover');
+  if(id==='cover'){cov.className='cover active';}
+  else{cov.className='cover';var t=document.getElementById(id);if(t){t.className='passage active';}}
+  var navs=document.querySelectorAll('.sidebar nav a');
+  for(var j=0;j<navs.length;j++){navs[j].className='';}
+  var na=document.getElementById('nav-'+id);
+  if(na){na.className='on';}
+  if(id!=='cover'){showTab(id,1);}
+  window.scrollTo(0,0);
+  closeSidebar();
+}
+function showTab(pid,n){
+  for(var i=1;i<=7;i++){
+    var c=document.getElementById(pid+'-c'+i);
+    if(c){c.className=(i===n)?'tab-content on':'tab-content';}
+    var b=document.getElementById(pid+'-tb'+i);
+    if(b){b.className=(i===n)?'on':'';}
+  }
+}
+function pick(el,qid,idx){
+  var box=document.getElementById(qid);
+  var correct=parseInt(box.getAttribute('data-answer'),10);
+  var opts=box.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){opts[i].className='opt';}
+  opts[correct].className='opt correct';
+  if(idx!==correct){el.className='opt wrong';}
+  var exp=document.getElementById(qid+'-exp');
+  if(exp){exp.style.display='block';}
+}
+function resetQuiz(qid){
+  var box=document.getElementById(qid);
+  var opts=box.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){opts[i].className='opt';}
+  var exp=document.getElementById(qid+'-exp');
+  if(exp){exp.style.display='none';}
+}
+function toggleAns(id){
+  var m=document.getElementById(id);
+  if(!m){return;}
+  m.style.display=(m.style.display==='block')?'none':'block';
+}
+function toggleSidebar(){
+  var sb=document.getElementById('sb');
+  var ov=document.getElementById('ovl');
+  if(sb.className.indexOf('open')>=0){sb.className='sidebar';ov.className='overlay';}
+  else{sb.className='sidebar open';ov.className='overlay show';}
+}
+function closeSidebar(){
+  var sb=document.getElementById('sb');
+  var ov=document.getElementById('ovl');
+  sb.className='sidebar';ov.className='overlay';
+}
+</script>
+</body>
+</html>
